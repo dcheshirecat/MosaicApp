@@ -284,6 +284,75 @@
   .home-nav-card-title { font-size: 1.05rem; font-weight: bold; }
   .home-nav-card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
   .home-nav-card-arrow { font-size: 1.3rem; color: var(--muted); flex-shrink: 0; }
+
+  /* ═══════════════════ v2 LOOK ═══════════════════ */
+  :root { --bg:#10132a; --surface:#171b37; --card:#20264a; --raise:#2a3160; --border:#363f70; --text:#f3f0e8; --muted:#a6adcd; --on-accent:#fff; --r:14px;
+    --serif: Georgia,'Noto Serif',serif; --sans: system-ui,-apple-system,Roboto,'Segoe UI',sans-serif; color-scheme: dark; }
+  :root[data-theme="light"] { --bg:#e9ecf5; --surface:#f5f7fc; --card:#ffffff; --raise:#e6eaf6; --border:#cfd6ea; --text:#1b2042; --muted:#58618a; --success:#137a5b; --row-hi:rgba(233,69,96,.14); color-scheme: light; }
+  body { font-family: var(--sans); line-height: 1.4; }
+  button, input, select, textarea { font-family: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #nav { padding-bottom: 10px; border-bottom-color: transparent; gap: 4px; }
+  #nav h1 { font-family: var(--serif); color: var(--text); font-size: 1.05rem; letter-spacing: 0; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #nav-back, #btn-settings { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: var(--text); padding: 0; border-radius: 12px; }
+  .screen { max-width: 760px; margin: 0 auto; padding: 12px 16px 32px; }
+  .screen.active { animation: scr .22s ease-out; } @keyframes scr { from { opacity: 0; transform: translateY(8px); } }
+  .hero2 { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+  .hero2 canvas { display: block; width: 100%; height: 150px; }
+  .hero2 div { padding: 14px 16px 16px; background: var(--card); }
+  .hero2 h2 { font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; font-style: italic; }
+  .hero2 p { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+  .cont { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 12px; margin-bottom: 14px; cursor: pointer; }
+  .cont canvas, .project-card canvas { width: 72px; height: 72px; border-radius: 10px; flex: none; image-rendering: pixelated; object-fit: cover; background: var(--raise); }
+  .cont b { font-size: 1.05rem; } .cont .grow { flex: 1; min-width: 0; } .cont small { display: block; color: var(--muted); font-size: .84rem; }
+  .bar2 { height: 6px; border-radius: 3px; background: var(--raise); margin-top: 8px; overflow: hidden; } .bar2 i { display: block; height: 100%; background: var(--accent); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .tile { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; cursor: pointer; font-size: .98rem; font-weight: 600; min-height: 92px; }
+  .tile .i { color: var(--accent); width: 26px; height: 26px; } .tile small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+  .tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 0; gap: 14px; }
+  .tile:active, .cont:active, .project-card:active { background: var(--raise); }
+  .tile.pri { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .tile.pri .i, .tile.pri small { color: inherit; }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; margin-bottom: 12px; }
+  .box h3 { font-size: 1rem; margin-bottom: 8px; } .box p { color: var(--muted); font-size: .86rem; line-height: 1.45; } summary { cursor: pointer; }
+  .rowx { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; } .rowx > * { flex: 1 1 110px; }
+  .b { min-height: 44px; border: 1px solid var(--border); background: var(--raise); color: var(--text); border-radius: 10px; padding: 9px 14px; font-size: .92rem; font-weight: 600; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; justify-content: center; }
+  .b.p { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .b:disabled { opacity: .45; cursor: default; } .b.on { outline: 2px solid var(--accent); outline-offset: -2px; } .b.warn { background: transparent; }
+  label { text-transform: none; letter-spacing: 0; font-size: .86rem; } .section-title, .counter-label, #chart-label, .photo-col-label, .legend-title, .color-picker-section-title { text-transform: none; letter-spacing: 0; font-size: .92rem; font-weight: 600; color: var(--text); }
+  input[type=text], input[type=number], select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; color: var(--text); font-size: 1rem; }
+  .btn-primary, #btn-new { border-radius: 12px; min-height: 48px; color: var(--on-accent); font-weight: 600; }
+  .btn-secondary, #btn-edit-project { color: var(--text); min-height: 44px; }
+  .project-card { border-radius: var(--r); padding: 12px; } .project-name { font-weight: 600; } .project-progress { color: var(--muted); }
+  .pmenu { display: flex; gap: 6px; margin: -4px 0 12px; } .pmenu .b { flex: 1; min-height: 42px; font-size: .84rem; }
+  .icb { width: 44px; height: 44px; flex: none; border: 0; border-radius: 10px; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  #project-screen-header { display: flex; gap: 14px; align-items: center; text-align: left; padding: 0 0 14px; } #project-screen-header canvas { width: 104px; height: 104px; border-radius: 14px; border: 1px solid var(--border); image-rendering: pixelated; object-fit: cover; flex: none; background: var(--card); } #project-screen-header > div { flex: 1; min-width: 0; }
+  #project-screen-name { color: var(--text); font-family: var(--serif); overflow-wrap: anywhere; }
+  #screen-tracker { padding-bottom: 110px; } #tracker-header, #mosaic-note { display: none; }
+  #color-band { height: 46px; margin-bottom: 10px; border-radius: 12px; }
+  .color-half { min-width: 0; } .color-half.inactive { opacity: .35; flex: .45; } .color-half span { background: rgba(0,0,0,.62); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92%; }
+  #counters { gap: 8px; margin-bottom: 10px; } .counter-card { padding: 10px; } .counter-val { font-size: 1.9rem; font-variant-numeric: tabular-nums; } .counter-btns button { width: 44px; height: 44px; } .counter-jump-btns button { height: 32px; font-size: .8rem; color: var(--text); } .btn-minus { background: var(--raise); }
+  #chart-label { white-space: nowrap; margin-right: 8px; } #chart-tools { flex-wrap: wrap; justify-content: flex-end; } #chart-tools button { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; color: var(--text); padding: 0; } #chart-tools .i { width: 18px; height: 18px; }
+  #chart-row-ruler-wrap, #chart-row-ruler-right-wrap, #chart-grid-wrap { max-height: max(190px, calc(100vh - 480px)); }
+  #run-now { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; } #run-now b { font-size: 1.55rem; font-variant-numeric: tabular-nums; } #run-now span, #row-note { color: var(--muted); font-size: .9rem; } #row-note { color: var(--text); margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--row-hi); }
+  .runs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 2px 4px; scrollbar-width: none; } .runs::-webkit-scrollbar, .tools::-webkit-scrollbar { display: none; }
+  .run { flex: none; min-width: 54px; min-height: 46px; border-radius: 10px; border: 1px solid var(--border); background: var(--raise); color: var(--text); font-weight: 600; font-size: .95rem; padding: 4px 10px; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .run small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; } .run.dn { opacity: .42; } .run.cur { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .run.cur small { color: inherit; }
+  #tbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: none; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom,0px)); background: var(--card); border-top: 1px solid var(--border); } #tbar.on { display: flex; } #tbar .b { min-height: 50px; } #tb-next { flex: 1.4; } #tb-row { flex: 1; } #tb-undo { width: 50px; padding: 0; }
+  #ed-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); touch-action: none; height: min(56vh,560px); } #ed-cv { display: block; width: 100%; height: 100%; touch-action: none; }
+  .tools { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: none; } .tools .b { flex: none; padding: 8px 12px; } .dot { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(128,128,140,.8); flex: none; display: inline-block; }
+  .pats { display: grid; grid-template-columns: repeat(auto-fill,minmax(92px,1fr)); gap: 8px; } .pat { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 6px; font-size: .82rem; cursor: pointer; } .pat canvas { width: 100%; aspect-ratio: 1; border-radius: 8px; display: block; margin-bottom: 5px; image-rendering: pixelated; } .pat.on { outline: 2px solid var(--accent); }
+  .pals { display: flex; gap: 8px; flex-wrap: wrap; } .pal { width: 52px; height: 44px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; } .pal.on { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrow { display: flex; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: .95rem; line-height: 1.5; cursor: pointer; } .wrow.cur { background: var(--row-hi); margin: 0 -14px; padding-left: 14px; padding-right: 14px; } .wrow.dn { opacity: .5; } .wrow .dot { margin-top: 3px; }
+  .stat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .stat > div { background: var(--surface); border-radius: 10px; padding: 10px; } .stat b { display: block; font-size: 1.2rem; font-variant-numeric: tabular-nums; } .stat small { color: var(--muted); }
+  .days { display: flex; align-items: flex-end; gap: 4px; height: 90px; } .days div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%; font-size: .72rem; color: var(--muted); } .days i { width: 100%; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .line { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: .92rem; } .line:last-child { border: 0; } .line > span:not(.dot) { flex: 1; min-width: 0; } .line .dot { width: 24px; height: 24px; }
+  #timer-v { font-size: 2.4rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+  #toast { white-space: normal; width: max-content; max-width: 88vw; text-align: center; bottom: 90px; background: var(--text); color: var(--surface); border: 0; }
+  /* opening */
+  #splash { position: fixed; inset: 0; z-index: 1000; background: #10132a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; transition: opacity .35s, transform .35s; } #splash.out { opacity: 0; transform: scale(1.06); pointer-events: none; }
+  #splash canvas { width: min(64vw,300px); height: min(64vw,300px); border-radius: 18px; } #splash b { font: italic 700 1.9rem var(--serif); color: #f3f0e8; opacity: 0; animation: spt .6s .85s ease-out forwards; } @keyframes spt { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { *, .stitch-marker { animation: none !important; transition: none !important; } #splash b { opacity: 1; } }
+  @media (min-width: 620px) { .tiles { grid-template-columns: repeat(3,1fr); } }
 </style>
 <script>
 // Detect real status bar height on Android WebView.
@@ -323,68 +392,95 @@
 </script>
 </head>
 <body>
+<div id="splash"><canvas width="600" height="600"></canvas><b>Mosaic Tracker</b></div>
+<script>
+// Opening animation: a mosaic motif worked the way you really work it —
+// bottom row first, right to left. Tap anywhere to skip.
+function mosaicMotif(x, y, s) { s = s || 16; const h = s / 2, d = Math.abs(((x % s) + s) % s - h) + Math.abs(((y % s) + s) % s - h); return (d >> 1) % 2; }
+(function () {
+  const el = document.getElementById('splash'), cv = el.querySelector('canvas'), x = cv.getContext('2d'), N = 24, cs = 600 / N, DUR = 1250;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let t0 = 0, gone = false;
+  function end() { if (gone) return; gone = true; el.classList.add('out'); setTimeout(() => el.remove(), 400); }
+  function frame(t) {
+    if (gone) return; if (!t0) t0 = t;
+    const k = still ? 1 : Math.min(1, (t - t0) / DUR), acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#e94560';
+    x.fillStyle = '#171b37'; x.fillRect(0, 0, 600, 600);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const start = ((N - 1 - r) + (N - 1 - c) / N * 5) / (N + 5) * .82, q = Math.max(0, Math.min(1, (k - start) / .16)); if (!q) continue;
+      const s = cs * (1 - Math.pow(1 - q, 3)), o = (cs - s) / 2;
+      x.fillStyle = mosaicMotif(c - 4, r - 4) ? acc : '#f5e6c8'; x.fillRect(c * cs + o, r * cs + o, s + .5, s + .5);
+    }
+    if (k < 1) requestAnimationFrame(frame); else setTimeout(end, still ? 500 : 420);
+  }
+  el.addEventListener('pointerdown', end); requestAnimationFrame(frame); setTimeout(end, 3500);
+})();
+</script>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16M14.5 14.5l3 3M17.5 14.5l-3 3"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 3 2 4-4 4 4"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 5h11l3 3v11H5zM8 5v5h7V5M8 19v-5h8v5"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h14M5 18h8"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+<symbol id="i-yarn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M6 7c4 0 9 4 11 8M5 12c4-1 8 2 9 5M10 4c4 1 7 4 8 7M14 18c2 2 4 2 6 1"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 4c4 4.5 6 7.5 6 10a6 6 0 0 1-12 0c0-2.5 2-5.5 6-10z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6zM14 4v5h5M9 13h7M9 16.5h5"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h9a5.5 5.5 0 0 1 0 11H9"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9h-9a5.5 5.5 0 0 0 0 11h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c4-5 6-8 6-11a6 6 0 0 0-12 0c0 3 2 6 6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12c3-5 6-6.5 9-6.5S18 7 21 12c-3 5-6 6.5-9 6.5S6 17 3 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M9.5 6.5L12 4l2.5 2.500M9.500 17.500L12 20l2.500-2.500M6.500 9.500L4 12l2.500 2.500M17.500 9.500L20 12l-2.500 2.500"/></symbol>
+</defs></svg>
 
 <div id="nav">
-  <button id="nav-back">&#8592;</button>
-  <h1>🧶 Mosaic Tracker</h1>
-  <button id="btn-settings" title="Settings">⚙️</button>
+  <button id="nav-back" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
+  <h1 id="nav-title">Mosaic Tracker</h1>
+  <button id="btn-settings" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
 </div>
 
 <div id="screen-home" class="screen active">
-  <div id="home-hero">
-    <div id="home-hero-icon">🧶</div>
-    <div id="home-hero-title">Mosaic Tracker</div>
-    <div id="home-hero-sub">Track overlay-crochet charts, or design a brand new one.</div>
+  <div class="hero2"><canvas id="home-cv"></canvas><div><h2>What are we making?</h2><p>Design, track and finish overlay mosaic crochet.</p></div></div>
+  <div id="home-cont"></div>
+  <div class="tiles">
+    <button class="tile wide" id="btn-home-projects"><svg class="i"><use href="#i-list"/></svg><span>My projects<small id="home-count">Open or start a project</small></span></button>
+    <button class="tile" id="btn-home-draw"><svg class="i"><use href="#i-grid"/></svg><span>Draw a chart<small>Start blank or from a pattern</small></span></button>
+    <button class="tile" id="btn-home-photo"><svg class="i"><use href="#i-img"/></svg><span>Design from photo<small>Turn a picture into a chart</small></span></button>
+    <button class="tile" id="btn-home-import"><svg class="i"><use href="#i-in"/></svg><span>Import a code<small>Add a chart someone shared</small></span></button>
+    <button class="tile" id="btn-home-backup"><svg class="i"><use href="#i-save"/></svg><span>Backup<small>Save or restore everything</small></span></button>
   </div>
-  <button class="home-nav-card" id="btn-home-projects">
-    <span class="home-nav-card-icon">📋</span>
-    <span class="home-nav-card-text">
-      <span class="home-nav-card-title">My Projects</span>
-      <span class="home-nav-card-desc">Open an existing tracker or start a new one from a photo, image, or Stitch Fiddle PDF.</span>
-    </span>
-    <span class="home-nav-card-arrow">→</span>
-  </button>
-  <button class="home-nav-card" id="btn-home-photo">
-    <span class="home-nav-card-icon">🖼️</span>
-    <span class="home-nav-card-text">
-      <span class="home-nav-card-title">Design from Photo</span>
-      <span class="home-nav-card-desc">Turn any picture straight into a real overlay-crochet chart.</span>
-    </span>
-    <span class="home-nav-card-arrow">→</span>
-  </button>
   <input type="file" id="photo-design-file" accept="image/*" style="display:none">
-  <div style="margin-top:8px;padding:0 4px;">
-    <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">Import Shared Chart</div>
-    <textarea id="redeem-input" rows="3" placeholder="Paste a share code here (starts with MCT1)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;font-family:monospace;font-size:0.8rem;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);resize:vertical;box-sizing:border-box;"></textarea>
-    <div style="display:flex;gap:8px;margin-top:8px;">
-      <button id="btn-redeem-paste" style="flex:1;padding:11px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;font-size:0.9rem;cursor:pointer;font-family:inherit;">Paste</button>
-      <button id="btn-redeem" style="flex:1;padding:11px;background:var(--accent2);color:#fff;border:none;border-radius:8px;font-size:0.9rem;cursor:pointer;font-family:inherit;">Import</button>
-    </div>
-    <div id="redeem-status" style="font-size:0.8rem;color:var(--muted);margin-top:6px;min-height:1.2em;"></div>
-  </div>
 </div>
 
+<div id="screen-import" class="screen"><div class="box">
+  <label for="redeem-input">Share code</label>
+  <textarea id="redeem-input" rows="5" placeholder="Paste a share code here (starts with MCT1)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="font-family:monospace;font-size:.85rem"></textarea>
+  <div class="rowx"><button class="b" id="btn-redeem-paste">Paste</button><button class="b p" id="btn-redeem">Import chart</button></div>
+  <p id="redeem-status" role="status" style="margin-top:8px;min-height:1.3em"></p>
+</div></div>
+
 <div id="screen-project" class="screen">
-  <div id="project-screen-header">
-    <div id="project-screen-name"></div>
-    <div id="project-screen-meta"></div>
+  <div id="project-screen-header"><canvas id="project-cv"></canvas><div><div id="project-screen-name"></div><div id="project-screen-meta"></div><div class="bar2"><i id="project-bar"></i></div></div></div>
+  <div class="tiles">
+    <button class="tile wide pri" id="btn-project-chart"><svg class="i"><use href="#i-check"/></svg><span>Track stitches<small id="project-track-desc"></small></span></button>
+    <button class="tile" data-to="editor"><svg class="i"><use href="#i-pen"/></svg><span>Edit chart<small>Paint, stamp and repeat</small></span></button>
+    <button class="tile" data-to="written"><svg class="i"><use href="#i-text"/></svg><span>Written rows<small>Stitch-by-stitch instructions</small></span></button>
+    <button class="tile" data-to="yarn"><svg class="i"><use href="#i-yarn"/></svg><span>Yarn &amp; size<small>Finished size and balls to buy</small></span></button>
+    <button class="tile" data-to="colors"><svg class="i"><use href="#i-drop"/></svg><span>Yarn changes<small>Use more than two colors</small></span></button>
+    <button class="tile" data-to="log"><svg class="i"><use href="#i-clock"/></svg><span>Timer &amp; progress<small>Pace and time left</small></span></button>
+    <button class="tile" data-to="notes"><svg class="i"><use href="#i-note"/></svg><span>Notes<small>Project and row reminders</small></span></button>
+    <button class="tile" id="btn-project-media"><svg class="i"><use href="#i-cam"/></svg><span>Photos<small id="project-media-desc"></small></span></button>
+    <button class="tile" data-to="share"><svg class="i"><use href="#i-out"/></svg><span>Share &amp; export<small>Code, image or text</small></span></button>
   </div>
-  <button class="home-nav-card" id="btn-project-chart">
-    <span class="home-nav-card-icon">📊</span>
-    <span class="home-nav-card-text">
-      <span class="home-nav-card-title">Chart</span>
-      <span class="home-nav-card-desc">Open the row-by-row tracker and pattern chart.</span>
-    </span>
-    <span class="home-nav-card-arrow">→</span>
-  </button>
-  <button class="home-nav-card" id="btn-project-media">
-    <span class="home-nav-card-icon">📷</span>
-    <span class="home-nav-card-text">
-      <span class="home-nav-card-title">Attach Media</span>
-      <span class="home-nav-card-desc" id="project-media-desc">Add progress photos or videos to this project.</span>
-    </span>
-    <span class="home-nav-card-arrow">→</span>
-  </button>
+  <button class="btn-secondary" id="btn-hub-edit">Project settings</button>
   <div id="share-code-panel">
     <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">Share Chart</div>
     <input type="text" id="share-name-input" maxlength="60" placeholder="Name for the shared chart (optional)" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
@@ -393,7 +489,7 @@
       <span>Also share my progress photos/videos (makes the code much longer)</span>
     </label>
     <textarea id="share-code-display" readonly rows="3" placeholder="Your share code will appear here" style="width:100%;box-sizing:border-box;font-family:monospace;font-size:0.72rem;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);resize:none;"></textarea>
-    <div id="share-code-hint" style="font-size:0.78rem;color:var(--muted);margin:6px 0 10px;">Tap Generate, then copy or send the code. The other person pastes it into Import Shared Chart. Only the chart is shared, never your row or stitch progress.</div>
+    <div id="share-code-hint" style="font-size:0.78rem;color:var(--muted);margin:6px 0 10px;">Tap Generate, then copy or send the code. The other person opens Import a code on their home screen and pastes it in. Only the chart is shared, never your row or stitch progress.</div>
     <div style="display:flex;gap:8px;">
       <button id="btn-share-generate" style="flex:1;padding:10px;border-radius:8px;border:none;font-size:0.88rem;cursor:pointer;font-family:inherit;background:var(--accent);color:#fff;">Generate Code</button>
       <button id="btn-share-copy" style="flex:1;padding:10px;border-radius:8px;border:1px solid var(--border);font-size:0.88rem;cursor:pointer;font-family:inherit;background:var(--card);color:var(--text);display:none;">Copy</button>
@@ -411,9 +507,10 @@
 </div>
 
 <div id="screen-list" class="screen">
-  <button id="btn-new">+ New Project</button>
+  <button id="btn-new">Add a chart I already have</button>
+  <div id="list-tools" class="rowx" style="margin:0 0 12px"><input type="text" id="list-q" placeholder="Search projects" aria-label="Search projects"><select id="list-sort" aria-label="Sort by"><option value="recent">Recently used</option><option value="name">Name</option><option value="progress">Progress</option></select></div>
   <div id="project-list"></div>
-  <div id="empty-state">No projects yet.<br>Tap above to add your first blanket.</div>
+  <div id="empty-state">No projects yet.<br>Add a chart you already have, or draw one from the home screen.</div>
 </div>
 
 <div id="screen-settings" class="screen">
@@ -430,7 +527,9 @@
     <input type="number" id="s-window-size" min="4" max="60">
   </div>
 
+  <div class="form-group"><label class="toggle-label" for="s-awake"><input type="checkbox" id="s-awake">Keep the screen on while tracking</label></div>
   <p class="section-title">Appearance</p>
+  <div class="form-group"><label for="s-theme">Theme</label><select id="s-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">Match device</option></select></div>
   <div class="form-group">
     <label>App Accent Color</label>
     <div class="color-row">
@@ -670,30 +769,7 @@
     <strong>Mosaic ADC reminder:</strong> <span id="mosaic-note-text">Rows 1–2 = Color A &nbsp;·&nbsp; Rows 3–4 = Color B, alternating every 2 rows. Right-side rows use anchored double crochet for floats.</span>
   </div>
 
-  <div id="counters">
-    <div class="counter-card">
-      <div class="counter-label">Row</div>
-      <div class="counter-val" id="ctr-row">1</div>
-      <div class="counter-of" id="ctr-row-of">of —</div>
-      <div class="counter-btns">
-        <button class="btn-minus" id="row-minus">−</button>
-        <button class="btn-plus" id="row-plus">+</button>
-      </div>
-    </div>
-    <div class="counter-card">
-      <div class="counter-label">Stitch</div>
-      <div class="counter-val" id="ctr-stitch">1</div>
-      <div class="counter-of" id="ctr-stitch-of">of —</div>
-      <div class="counter-btns">
-        <button class="btn-minus" id="stitch-minus">−</button>
-        <button class="btn-plus" id="stitch-plus">+</button>
-      </div>
-      <div class="counter-jump-btns">
-        <button id="stitch-jump-minus" title="Jump to previous group of 10">−10</button>
-        <button id="stitch-jump-plus" title="Jump to next group of 10">+10</button>
-      </div>
-    </div>
-  </div>
+  <div class="box" id="run-box"><div id="run-now"></div><div class="runs" id="run-list"></div><div id="row-note"></div></div>
 
   <div id="chart-section">
     <div id="chart-label-row">
@@ -703,9 +779,9 @@
         <button id="btn-zoom-in" title="Zoom in">+</button>
         <button id="btn-window-view" title="Show 10 stitches at a time">10</button>
         <button id="btn-legend" title="Symbol legend">?</button>
-        <button id="btn-fix-chart" title="Fix mismarked cells">✎</button>
-        <button id="btn-stitch-marker" title="Drop stitch marker">📍</button>
-        <button id="btn-pattern-view" title="Toggle pattern / stripes view">🖼</button>
+        <button id="btn-fix-chart" title="Fix mismarked cells" aria-label="Fix cells"><svg class="i"><use href="#i-pen"/></svg></button>
+        <button id="btn-stitch-marker" title="Drop stitch marker" aria-label="Drop stitch marker"><svg class="i"><use href="#i-pin"/></svg></button>
+        <button id="btn-pattern-view" title="Toggle finished look" aria-label="Show finished look"><svg class="i"><use href="#i-eye"/></svg></button>
       </div>
     </div>
     <div id="chart-legend-pop">
@@ -717,7 +793,7 @@
       <div class="legend-row"><span class="legend-sym" id="legend-anchor-sym">⚓</span> Reversible anchor — cell above each ✕, shown when reversible mode is on</div>
       <div class="legend-row"><span class="legend-sym">▮</span> Border stitch (" / # in chart)</div>
       <div class="legend-row"><span class="legend-sym">&amp;</span> Chain (foundation row)</div>
-      <div class="hint">Overlay mosaic: each row is one color, alternating A/B per your chart — independent of right/wrong side.</div>
+      <div class="hint">Overlay mosaic: each row is one color, alternating A/B per your chart — independent of right/wrong side. Double-tap any stitch to jump there.</div>
     </div>
     <div id="fix-chart-hint">Fix mode on — tap any cell to cycle its color / stitch type.</div>
     <div id="chart-wrap">
@@ -752,10 +828,104 @@
     </div>
   </div>
 
+  <div id="counters">
+    <div class="counter-card">
+      <div class="counter-label">Row</div>
+      <div class="counter-val" id="ctr-row">1</div>
+      <div class="counter-of" id="ctr-row-of">of —</div>
+      <div class="counter-btns">
+        <button class="btn-minus" id="row-minus">−</button>
+        <button class="btn-plus" id="row-plus">+</button>
+      </div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-label">Stitch</div>
+      <div class="counter-val" id="ctr-stitch">1</div>
+      <div class="counter-of" id="ctr-stitch-of">of —</div>
+      <div class="counter-btns">
+        <button class="btn-minus" id="stitch-minus">−</button>
+        <button class="btn-plus" id="stitch-plus">+</button>
+      </div>
+      <div class="counter-jump-btns">
+        <button id="stitch-jump-minus" title="Jump to previous group of 10">−10</button>
+        <button id="stitch-jump-plus" title="Jump to next group of 10">+10</button>
+      </div>
+    </div>
+  </div>
+
   <button id="btn-edit-project">Edit Project Settings</button>
 </div>
 
-<div id="toast"></div>
+<div id="screen-newchart" class="screen">
+  <div class="form-group"><label for="nc-name">Project name</label><input type="text" id="nc-name" placeholder="e.g. Diamond throw" maxlength="60"></div>
+  <div class="rowx" style="margin:0 0 14px"><div><label for="nc-cols">Stitches per row</label><input type="number" id="nc-cols" min="4" max="300" value="60" inputmode="numeric"></div><div><label for="nc-rows">Rows</label><input type="number" id="nc-rows" min="4" max="400" value="60" inputmode="numeric"></div></div>
+  <p class="section-title">Start from</p><div class="pats" id="nc-pats"></div>
+  <p class="section-title" style="margin-top:16px">Yarn colors</p><div class="pals" id="nc-pals"></div>
+  <p class="hint">You can pick exact colors later in project settings.</p>
+  <button class="btn-primary" id="nc-go">Create chart</button>
+</div>
+
+<div id="screen-editor" class="screen">
+  <div class="tools" id="ed-tools"></div>
+  <div id="ed-wrap"><canvas id="ed-cv" aria-label="Chart editor"></canvas></div>
+  <p class="hint" id="ed-hint"></p>
+  <div class="rowx"><button class="b" id="ed-undo"><svg class="i"><use href="#i-undo"/></svg>Undo</button><button class="b" id="ed-redo"><svg class="i"><use href="#i-redo"/></svg>Redo</button><button class="b" id="ed-fit">Fit</button></div>
+  <div class="box" id="ed-check" style="margin-top:12px"></div>
+  <button class="btn-primary" id="ed-save" style="margin:0 0 12px">Save chart</button>
+  <details class="box"><summary><b>Stamps</b></summary><p>Pick a motif, then tap the chart where its middle should go. It uses the paint color you picked last.</p><div class="pats" id="ed-stamps" style="margin-top:10px"></div></details>
+  <details class="box"><summary><b>Repeat a motif</b></summary><p>Copies the bottom-right corner of the chart (where you start working) across the whole piece.</p>
+    <div class="rowx"><div><label for="ed-rw">Stitches in repeat</label><input type="number" id="ed-rw" min="2" value="12" inputmode="numeric"></div><div><label for="ed-rh">Rows in repeat (even)</label><input type="number" id="ed-rh" min="2" step="2" value="12" inputmode="numeric"></div></div><div class="rowx"><button class="b" id="ed-rep">Repeat across chart</button></div></details>
+  <details class="box"><summary><b>Chart size</b></summary><p>Stitches are added or removed on the left and rows at the top, so row 1 and stitch 1 stay put.</p>
+    <div class="rowx"><div><label for="ed-c">Stitches</label><input type="number" id="ed-c" min="4" max="400" inputmode="numeric"></div><div><label for="ed-r">Rows</label><input type="number" id="ed-r" min="4" max="600" inputmode="numeric"></div></div><div class="rowx"><button class="b" id="ed-size">Resize</button><button class="b warn" id="ed-clear">Clear all ✕ stitches</button></div></details>
+</div>
+
+<div id="screen-written" class="screen">
+  <div class="box"><div class="rowx" style="margin-top:0"><div><label for="wr-terms">Stitch names</label><select id="wr-terms"><option value="us">US terms (sc, dc)</option><option value="uk">UK terms (dc, tr)</option></select></div><div><label for="wr-go">Go to row</label><input type="number" id="wr-go" min="1" inputmode="numeric"></div></div>
+  <p style="margin-top:10px" id="wr-help"></p><div class="rowx"><button class="b" id="wr-save"><svg class="i"><use href="#i-in"/></svg>Save as text</button><button class="b" id="wr-copy">Copy all</button></div></div>
+  <div class="box" id="wr-list"></div>
+</div>
+
+<div id="screen-yarn" class="screen">
+  <div class="box"><h3>Your gauge</h3><div class="rowx"><div><label for="y-s">Stitches in 10 cm (4 in)</label><input type="number" id="y-s" min="1" step="0.5" inputmode="decimal"></div><div><label for="y-r">Rows in 10 cm (4 in)</label><input type="number" id="y-r" min="1" step="0.5" inputmode="decimal"></div></div></div>
+  <div class="box"><h3>Finished size</h3><div class="stat" id="y-size"></div></div>
+  <div class="box"><h3>Yarn needed</h3><div class="rowx" style="margin-top:0"><div><label for="y-w">Yarn weight</label><select id="y-w"></select></div><div><label for="y-cm">Yarn per single crochet (cm)</label><input type="number" id="y-cm" min="0.5" step="0.1" inputmode="decimal"></div></div>
+    <div class="rowx"><div><label for="y-ball">Metres per ball</label><input type="number" id="y-ball" min="1" inputmode="numeric"></div><div><label for="y-tail">Tail at each row end (cm)</label><input type="number" id="y-tail" min="0" inputmode="numeric"></div></div>
+    <div id="y-out" style="margin-top:8px"></div><p style="margin-top:8px">The weight setting is a rough starting point, with 10% spare added. For an accurate figure, work 20 single crochet in your yarn, unravel them, measure the length and divide by 20.</p></div>
+</div>
+
+<div id="screen-colors" class="screen">
+  <div class="box"><h3>Yarn changes</h3><p>Overlay mosaic works with two colors at a time, but you can swap either one for a new yarn partway through. Everything from that row up uses the new color.</p><div id="cc-list" style="margin-top:8px"></div></div>
+  <div class="box"><h3>Add a change</h3><div class="rowx" style="margin-top:0"><div><label for="cc-row">From row</label><input type="number" id="cc-row" min="1" inputmode="numeric"></div><div><label for="cc-slot">Replaces</label><select id="cc-slot"><option value="A">Color A</option><option value="B">Color B</option></select></div></div>
+    <div class="rowx"><div><label for="cc-name">Yarn name</label><input type="text" id="cc-name" maxlength="40" placeholder="e.g. Mustard"></div><div><label for="cc-hex">Color code</label><input type="text" id="cc-hex" value="#e0a526" maxlength="7"></div></div>
+    <div class="pals" id="cc-pals" style="margin-top:10px"></div><div class="rowx"><button class="b p" id="cc-add">Add yarn change</button></div></div>
+  <div class="box"><canvas id="cc-prev" style="width:100%;border-radius:10px;image-rendering:pixelated;display:block"></canvas></div>
+</div>
+
+<div id="screen-log" class="screen">
+  <div class="box"><div id="timer-v">00:00:00</div><p style="text-align:center" id="timer-s"></p><div class="rowx"><button class="b p" id="tm-go">Start</button><button class="b" id="tm-save">Save session</button><button class="b warn" id="tm-drop">Discard</button></div></div>
+  <div class="box"><h3>Progress</h3><div class="stat" id="log-stat"></div></div>
+  <div class="box"><h3>Stitches, last 14 days</h3><div class="days" id="log-days"></div></div>
+  <div class="box"><h3>Sessions</h3><div id="log-list"></div></div>
+</div>
+
+<div id="screen-notes" class="screen">
+  <div class="box"><label for="nt-all">Project notes</label><textarea id="nt-all" rows="7" placeholder="Hook size, yarn brand, who it’s for…"></textarea></div>
+  <div class="box"><h3>Row notes</h3><p>These show in the tracker when you reach the row.</p><div class="rowx"><div style="flex:0 0 84px"><label for="nt-row">Row</label><input type="number" id="nt-row" min="1" inputmode="numeric"></div><div style="flex:1 1 160px"><label for="nt-txt">Reminder</label><input type="text" id="nt-txt" maxlength="200" placeholder="e.g. Start new ball"></div></div><div class="rowx"><button class="b p" id="nt-add">Add row note</button></div><div id="nt-list" style="margin-top:6px"></div></div>
+</div>
+
+<div id="screen-share" class="screen">
+  <div class="tiles"><button class="tile" id="x-png"><svg class="i"><use href="#i-img"/></svg><span>Chart image<small>Numbered chart as a PNG</small></span></button><button class="tile" id="x-txt"><svg class="i"><use href="#i-text"/></svg><span>Written pattern<small>Every row as a text file</small></span></button></div>
+  <div class="box" id="share-slot"></div>
+</div>
+
+<div id="screen-backup" class="screen">
+  <div class="box"><h3>Back up</h3><p>Saves every project, your progress, notes and settings into one file. Keep a copy somewhere other than this phone.</p><label class="toggle-label" style="margin-top:10px"><input type="checkbox" id="bk-media"><span>Include progress photos and videos (bigger file)</span></label><div class="rowx"><button class="b p" id="bk-save">Save backup file</button></div></div>
+  <div class="box"><h3>Restore</h3><p>Projects in the file are added to this phone. If one is already here, the copy in the file replaces it.</p><input type="file" id="bk-file" accept=".json,application/json,text/plain,application/octet-stream" style="display:none"><div class="rowx"><button class="b" id="bk-open">Choose backup file</button></div><p id="bk-msg" role="status" style="margin-top:8px"></p></div>
+</div>
+
+<div id="tbar"><button class="b" id="tb-undo" aria-label="Undo last step"><svg class="i"><use href="#i-undo"/></svg></button><button class="b p" id="tb-next">Next</button><button class="b" id="tb-row"><svg class="i"><use href="#i-check"/></svg>Row done</button></div>
+
+<div id="toast" role="status"></div>
 
 <script>
 // Load pdf.js from the locally-bundled copy first (works fully offline,
@@ -930,7 +1100,7 @@ document.getElementById('btn-project-chart').addEventListener('click', () => ope
 document.getElementById('btn-project-media').addEventListener('click', () => openMediaScreen(activeId));
 
 // ── ATTACH MEDIA (photos & videos, per project) ─────────────────────────────
-const MEDIA_MAX_BYTES = 25 * 1024 * 1024; // ~25MB/file — stored on-device as a data URL
+const MEDIA_MAX_BYTES = 200 * 1024 * 1024; // per file, stored on-device in IndexedDB
 
 function openMediaScreen(id) {
   activeId = id;
@@ -988,13 +1158,10 @@ document.getElementById('media-file-input').addEventListener('change', async (e)
     const isVideo = file.type.startsWith('video/');
     if (!isVideo && !file.type.startsWith('image/')) { skipped++; continue; }
     try {
-      const dataUrl = await new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.onerror = () => reject(r.error);
-        r.readAsDataURL(file);
-      });
-      p.media.push({ id: uid(), type: isVideo ? 'video' : 'image', dataUrl, name: file.name, addedAt: Date.now() });
+      const blob = isVideo ? file.slice(0, file.size, file.type) : await shrinkImage(file, 2048);
+      const id = uid() + Math.random().toString(36).slice(2, 6);
+      await DB.put(id, blob);
+      p.media.push({ id, type: isVideo ? 'video' : 'image', name: file.name, addedAt: Date.now() });
       added++;
     } catch { skipped++; }
   }
@@ -1403,14 +1570,12 @@ document.getElementById('upload-area').addEventListener('click', () => {
 });
 document.getElementById('chart-file').addEventListener('change', e => {
   const file = e.target.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    pendingImageData = ev.target.result;
+  shrinkImage(file, 2400).then(blobToData).then(d => {
+    pendingImageData = d;
     pendingChartSource = 'image';
     document.getElementById('upload-label').textContent = '✓ ' + file.name;
     document.getElementById('upload-area').className = 'has-img';
-  };
-  reader.readAsDataURL(file);
+  }).catch(() => toast('That image couldn’t be opened.'));
 });
 
 document.getElementById('pdf-import-area').addEventListener('click', () => {
@@ -1441,7 +1606,7 @@ document.getElementById('btn-save-project').addEventListener('click', async () =
     p.colorBName = colorBName; p.colorBHex = colorBHex;
     p.adcSymbol = adcSymbol;
     p.reversible = reversible;
-    if (pendingChartSource === 'image') { p.chartImage = pendingImageData; p.chartSource = 'image'; p.chartGrid = null; }
+    if (pendingChartSource === 'image') { p.imgDb = 0; p.chartImage = pendingImageData; p.chartSource = 'image'; p.chartGrid = null; }
     else if (pendingChartSource === 'grid') { p.chartGrid = pendingChartGrid; p.chartSource = 'grid'; p.chartImage = null; }
     if (p.currentRow > p.totalRows) p.currentRow = p.totalRows;
     if (p.currentStitch > p.stitches) p.currentStitch = p.stitches;
@@ -1452,17 +1617,18 @@ document.getElementById('btn-save-project').addEventListener('click', async () =
       chartImage: pendingChartSource === 'image' ? pendingImageData : null,
       chartGrid: pendingChartSource === 'grid' ? pendingChartGrid : null,
       chartSource: pendingChartSource || null,
-      currentRow: 1, currentStitch: 1
+      currentRow: 1, currentStitch: 1, touched: Date.now()
     };
     projects.push(p);
+    activeId = p.id;
   }
+  await storeFiles(getProject(editingId || activeId));
   await saveAll();
   renderList();
-  if (editingId) { openTracker(editingId); }
-  else { showScreen('list'); }
+  openProjectScreen(editingId || activeId);
 });
 document.getElementById('btn-cancel-form').addEventListener('click', () => {
-  editingId ? openTracker(editingId) : showScreen('list');
+  editingId ? openProjectScreen(editingId) : showScreen('list');
 });
 document.getElementById('btn-new').addEventListener('click', () => openForm(null));
 
@@ -2155,7 +2321,7 @@ function buildOverlayChartFromBinary(bin, cols, rows, invert) {
   }
 
   const cells = new Array(rows);
-  for (let r = 0; r < rows; r++) {
+  for (let r = rows - 1; r >= 0; r--) { // bottom up, so each row can see the one below
     const band = rowBand[r];
     const base = band === 'B' ? 2 : 0;
     const belowR = r + 1; // canvas index of the row physically below (rowNumber − 1)
@@ -2164,7 +2330,8 @@ function buildOverlayChartFromBinary(bin, cols, rows, invert) {
       // dc here means: does the row below need THIS row's color to show?
       // When belowR is out of range, "below" is the foundation chain, not
       // a real row — no dc is possible there, so row 1 stays plain.
-      const dc = belowR < rows && desired[belowR][c] === band;
+      const dc = belowR < rows && desired[belowR][c] === band
+        && !(cells[belowR][c] & 1); // a ✕ directly above another ✕ can't be worked
       rowArr[c] = base + (dc ? 1 : 0);
     }
     cells[r] = rowArr;
@@ -2285,11 +2452,11 @@ document.getElementById('btn-photo-create-project').addEventListener('click', as
     chartSource: 'grid',
     currentRow: 1, currentStitch: 1
   };
+  p.touched = Date.now();
   projects.push(p);
   await saveAll();
-  renderList();
-  showScreen('list');
-  toast(`"${name}" created — find it in your projects`);
+  openProjectScreen(p.id);
+  toast(`“${name}” created`);
 });
 
 // ── TRACKER ───────────────────────────────────────────────────────────────
@@ -2501,8 +2668,8 @@ function renderChartGrid(p) {
     const y = r * cs;
     for (let c = colStart; c < colEnd; c++) {
       const code = displayCode(r, c);
-      const isB = code === 2 || code === 3;
-      ctx.fillStyle = isB ? p.colorBHex : p.colorAHex;
+      const src = patternView && r > 0 && (g.cells[r - 1][c] & 1) ? r - 1 : r; // which row's yarn shows here
+      ctx.fillStyle = yarnAt(p, g.rows - src, code >= 2 ? 'B' : 'A').hex;
       const x = (c - colStart) * cs;
       ctx.fillRect(x, y, cs, cs);
       if (isDone(r, c)) {
@@ -2550,7 +2717,7 @@ function renderChartGrid(p) {
       if (code !== 1 && code !== 3) continue;
       const isB = code === 2 || code === 3;
       const x0 = (c - colStart) * cs, y0 = r * cs;
-      ctx.strokeStyle = isB ? '#ffffff' : '#000000';
+      ctx.strokeStyle = lumHex(patternView ? seenHex(p, g, r, c) : yarnAt(p, g.rows - r, isB ? 'B' : 'A').hex) < 0.5 ? '#ffffff' : '#000000';
       ctx.globalAlpha = 0.85;
       ctx.lineWidth = Math.max(1, cs * 0.09);
       ctx.beginPath();
@@ -2597,7 +2764,7 @@ function renderChartGrid(p) {
         // High-contrast halo + crisp glyph so the anchor remains readable on
         // both light and dark yarn colors — targetIsB already accounts for
         // pattern view's spike-coverage effect via displayCode() above.
-        const bgIsDark = targetIsB;
+        const bgIsDark = lumHex(patternView ? seenHex(p, g, targetR, c) : yarnAt(p, g.rows - targetR, targetIsB ? 'B' : 'A').hex) < 0.5;
         ctx.globalAlpha = 0.98;
         ctx.lineJoin = 'round';
         ctx.lineWidth = Math.max(2.2, cs * 0.16);
@@ -2614,7 +2781,7 @@ function renderChartGrid(p) {
   // aligned group-of-N block, so this border traces that whole group
   // (fill untouched underneath, so the pattern stays fully visible).
   if (curRowIndexFromTop >= 0 && curRowIndexFromTop < g.rows) {
-    ctx.strokeStyle = '#e94560';
+    ctx.strokeStyle = settings.accentColor;
     ctx.lineWidth = windowed ? 3 : 2;
     ctx.strokeRect(1, curRowIndexFromTop * cs + 1, (colEnd - colStart) * cs - 2, cs - 2);
 
@@ -2626,7 +2793,7 @@ function renderChartGrid(p) {
     }
   }
 
-  canvas.onclick = fixChartMode ? (e) => {
+  canvas.onclick = (e) => {
     const rect = canvas.getBoundingClientRect();
     const scaleX = canvas.width / rect.width;
     const scaleY = canvas.height / rect.height;
@@ -2635,10 +2802,11 @@ function renderChartGrid(p) {
     const c = colStart + Math.floor(x / cs);
     const r = Math.floor(y / cs);
     if (r < 0 || r >= g.rows || c < 0 || c >= g.cols) return;
+    if (!fixChartMode) { gridTap(p, g.rows - r, g.cols - c); return; }
     g.cells[r][c] = (g.cells[r][c] + 1) % 4;
     saveAll();
     renderChartGrid(p);
-  } : null;
+  };
 
   renderChartRuler(g, cs, colStart, colEnd);
   renderChartBottomRuler(g, cs, colStart, colEnd);
@@ -2657,6 +2825,10 @@ function renderChartGrid(p) {
     // canvas dimensions, so compute the maximum scroll from canvas.height.
     const maxScrollY = Math.max(0, canvas.height - wrap.clientHeight);
     wrap.scrollTop   = Math.max(0, Math.min(maxScrollY, targetY));
+  }
+  if (curColIndex >= colStart && curColIndex < colEnd) { // keep the current stitch in view
+    const x0 = (curColIndex - colStart) * cs;
+    if (x0 < wrap.scrollLeft + cs || x0 > wrap.scrollLeft + wrap.clientWidth - 2 * cs) wrap.scrollLeft = x0 - wrap.clientWidth * 0.7;
   }
   renderStitchMarker(p, cs, colStart, colEnd);
 }
@@ -2712,18 +2884,18 @@ function renderChartRowRuler(g, cs, currentRow, colorAHex, colorBHex) {
     // Color strip: full height of cell, right edge
     const firstCode = g.cells[r] ? g.cells[r][0] : 0;
     const isRowB = firstCode === 2 || firstCode === 3;
-    ctx.fillStyle = isRowB ? (colorBHex || '#2a7f7f') : (colorAHex || '#f5e6c8');
+    ctx.fillStyle = yarnAt(getProject(activeId), rowNum, isRowB ? 'B' : 'A').hex;
     ctx.globalAlpha = isCurrent ? 1 : 0.5;
     ctx.fillRect(W - STRIP, r * cs, STRIP, cs);
     ctx.globalAlpha = 1;
     if (rowNum % step !== 0 && rowNum !== 1 && rowNum !== g.rows && !isCurrent) continue;
     const y = r * cs + cs / 2;
-    ctx.fillStyle = isCurrent ? '#e94560' : '#8892a4';
+    ctx.fillStyle = isCurrent ? settings.accentColor : '#8892a4';
     ctx.font = `${isCurrent ? 'bold ' : ''}${Math.min(11, Math.max(8, cs * 0.55))}px sans-serif`;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     if (isCurrent) {
-      ctx.strokeStyle = '#e94560';
+      ctx.strokeStyle = settings.accentColor;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(W - STRIP - 6, y);
@@ -2754,18 +2926,18 @@ function renderChartRowRulerRight(g, cs, currentRow, colorAHex, colorBHex, grid)
     const rowCells = grid && grid.cells ? grid.cells[r] : null;
     const firstCode = rowCells ? rowCells[0] : 0;
     const isRowB = firstCode === 2 || firstCode === 3;
-    ctx.fillStyle = isRowB ? (colorBHex || '#2a7f7f') : (colorAHex || '#f5e6c8');
+    ctx.fillStyle = yarnAt(getProject(activeId), rowNum, isRowB ? 'B' : 'A').hex;
     ctx.globalAlpha = isCurrent ? 1 : 0.5;
     ctx.fillRect(0, r * cs, STRIP, cs);
     ctx.globalAlpha = 1;
     if (rowNum % step !== 0 && rowNum !== 1 && rowNum !== g.rows && !isCurrent) continue;
     const y = r * cs + cs / 2;
-    ctx.fillStyle = isCurrent ? '#e94560' : '#8892a4';
+    ctx.fillStyle = isCurrent ? settings.accentColor : '#8892a4';
     ctx.font = `${isCurrent ? 'bold ' : ''}${Math.min(11, Math.max(8, cs * 0.55))}px sans-serif`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     if (isCurrent) {
-      ctx.strokeStyle = '#e94560';
+      ctx.strokeStyle = settings.accentColor;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(STRIP, y);
@@ -2812,8 +2984,6 @@ function renderChartBottomRuler(g, cs, colStart, colEnd) {
   const leftRuler = document.getElementById('chart-row-ruler-wrap');
   if (grid && rightRuler) {
     grid.addEventListener('scroll', () => {
-      if (rightRuler) rightRuler.scrollTop = grid.scrollTop;
-      if (leftRuler) leftRuler.scrollTop = grid.scrollTop;
     });
   }
 })();
@@ -2906,7 +3076,7 @@ function renderChart(p) {
     ctx.fillRect(0, 0, w, y);
     ctx.fillRect(0, y + rowH, w, h - y - rowH);
 
-    ctx.strokeStyle = '#e94560';
+    ctx.strokeStyle = settings.accentColor;
     ctx.lineWidth = 2;
     ctx.strokeRect(1, y + 1, w - 2, rowH - 2);
 
@@ -2937,10 +3107,7 @@ function renderChart(p) {
     const rowIndexFromTop = Math.floor(relY / rowH);
     const tappedRow = p.totalRows - rowIndexFromTop;
     const clamped = Math.max(1, Math.min(p.totalRows, tappedRow));
-    p.currentRow = clamped;
-    p.currentStitch = 1;
-    saveAll();
-    renderTracker();
+    setPos(p, clamped, 1, { jump: true });
     toast(`Jumped to Row ${clamped}`);
   };
 }
@@ -2993,22 +3160,22 @@ document.getElementById('btn-stitch-marker').addEventListener('click', () => {
 // ── COUNTER BUTTONS ───────────────────────────────────────────────────────
 document.getElementById('row-plus').addEventListener('click', () => {
   const p = getProject(activeId); if (!p) return;
-  if (p.currentRow < p.totalRows) { p.currentRow++; p.currentStitch = 1; saveAll(); renderTracker(); }
+  if (p.currentRow < p.totalRows) { setPos(p, p.currentRow + 1, 1); }
   else toast('Last row reached!');
 });
 document.getElementById('row-minus').addEventListener('click', () => {
   const p = getProject(activeId); if (!p) return;
-  if (p.currentRow > 1) { p.currentRow--; p.currentStitch = 1; saveAll(); renderTracker(); }
+  if (p.currentRow > 1) { setPos(p, p.currentRow - 1, 1); }
   else toast('Already at row 1');
 });
 document.getElementById('stitch-plus').addEventListener('click', () => {
   const p = getProject(activeId); if (!p) return;
-  if (p.currentStitch < p.stitches) { p.currentStitch++; saveAll(); renderTracker(); }
+  if (p.currentStitch < p.stitches) { setPos(p, p.currentRow, p.currentStitch + 1); }
   else toast('Last stitch in row!');
 });
 document.getElementById('stitch-minus').addEventListener('click', () => {
   const p = getProject(activeId); if (!p) return;
-  if (p.currentStitch > 1) { p.currentStitch--; saveAll(); renderTracker(); }
+  if (p.currentStitch > 1) { setPos(p, p.currentRow, p.currentStitch - 1); }
   else toast('Already at stitch 1');
 });
 // Jump by a full group of 10, landing on round numbers (10, 20, 30…) rather
@@ -3020,13 +3187,13 @@ document.getElementById('stitch-minus').addEventListener('click', () => {
 document.getElementById('stitch-jump-plus').addEventListener('click', () => {
   const p = getProject(activeId); if (!p) return;
   const next = Math.min(p.stitches, Math.floor(p.currentStitch / 10) * 10 + 10);
-  if (next > p.currentStitch) { p.currentStitch = next; saveAll(); renderTracker(); }
+  if (next > p.currentStitch) { setPos(p, p.currentRow, next); }
   else toast('Last stitch in row!');
 });
 document.getElementById('stitch-jump-minus').addEventListener('click', () => {
   const p = getProject(activeId); if (!p) return;
   const prev = Math.max(1, (Math.ceil(p.currentStitch / 10) - 1) * 10);
-  if (prev < p.currentStitch) { p.currentStitch = prev; saveAll(); renderTracker(); }
+  if (prev < p.currentStitch) { setPos(p, p.currentRow, prev); }
   else toast('Already at stitch 1');
 });
 
@@ -3052,37 +3219,6 @@ document.getElementById('s-window-size').addEventListener('change', e => {
 });
 
 // ── BACK NAV ─────────────────────────────────────────────────────────────
-document.getElementById('nav-back').addEventListener('click', () => {
-  const fs = document.getElementById('screen-form');
-  const ss = document.getElementById('screen-settings');
-  const pbw = document.getElementById('screen-photo-bw');
-  const pch = document.getElementById('screen-photo-chart');
-  const ls = document.getElementById('screen-list');
-  const ps = document.getElementById('screen-project');
-  const ms = document.getElementById('screen-media');
-  const ts = document.getElementById('screen-tracker');
-  if (pch.classList.contains('active')) {
-    showScreen('photo-bw');
-    renderPhotoBwPreview();
-  } else if (pbw.classList.contains('active')) {
-    showScreen('home');
-  } else if (fs.classList.contains('active')) {
-    editingId ? openTracker(editingId) : showScreen('list');
-  } else if (ss.classList.contains('active')) {
-    showScreen('home');
-  } else if (ms.classList.contains('active')) {
-    openProjectScreen(activeId);
-  } else if (ts.classList.contains('active')) {
-    openProjectScreen(activeId);
-  } else if (ps.classList.contains('active')) {
-    showScreen('list');
-  } else if (ls.classList.contains('active')) {
-    showScreen('home');
-  } else {
-    showScreen('home');
-  }
-});
-
 document.getElementById('btn-legend').addEventListener('click', () => {
   const pop = document.getElementById('chart-legend-pop');
   pop.classList.toggle('open');
@@ -3161,9 +3297,12 @@ async function buildShareCode(p, name, includeMedia) {
   const payload = {
     v: 1, n: name || '', rows: g.rows, cols: g.cols, c: packCells(g),
     an: p.colorAName, ah: p.colorAHex, bn: p.colorBName, bh: p.colorBHex,
-    s: p.adcSymbol || '⚓', rev: !!p.reversible
+    s: p.adcSymbol || '⚓', rev: !!p.reversible, ch: p.changes || []
   };
-  if (includeMedia && p.media && p.media.length) payload.m = p.media.map(m => ({ type: m.type, dataUrl: m.dataUrl, name: m.name }));
+  if (includeMedia && p.media && p.media.length) {
+    payload.m = [];
+    for (const m of p.media) { const d = await mediaData(m); if (d) payload.m.push({ type: m.type, dataUrl: d, name: m.name }); }
+  }
   const raw = new TextEncoder().encode(JSON.stringify(payload));
   if (HAS_CS) return 'MCT1' + b64urlFromBytes(await streamBytes(raw, new CompressionStream('deflate-raw')));
   return 'MCT0' + b64urlFromBytes(raw);
@@ -3201,7 +3340,7 @@ document.getElementById('btn-share-generate').addEventListener('click', async ()
     const code = await buildShareCode(p, name, inc);
     display.value = code;
     setShareButtons(true);
-    document.getElementById('share-code-hint').textContent = 'Code ready (' + Math.round(code.length / 1000) + 'k characters). Copy it or tap Send, then paste it into Import Shared Chart on the other phone.';
+    document.getElementById('share-code-hint').textContent = 'Code ready (' + Math.round(code.length / 1000) + 'k characters). Copy it or tap Send, then paste it under Import a code on the other phone.';
   } catch (e) { display.value = ''; toast('Could not generate code'); }
 });
 
@@ -3215,6 +3354,7 @@ document.getElementById('btn-share-copy').addEventListener('click', async () => 
 document.getElementById('btn-share-send').addEventListener('click', async () => {
   const code = document.getElementById('share-code-display').value;
   if (!code) return;
+  if (window.NativeBridge && NativeBridge.shareText && code.length < 200000) { NativeBridge.shareText(code); return; }
   if (navigator.share) { try { await navigator.share({ title: 'Mosaic Tracker chart', text: code }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   document.getElementById('btn-share-copy').click();
 });
@@ -3233,17 +3373,10 @@ document.getElementById('btn-redeem').addEventListener('click', async () => {
   const d = await parseShareCode(raw);
   if (d === 'nocs') { status.textContent = 'This phone cannot read this code type. Ask the sender to update the app.'; return; }
   if (!d) { status.textContent = 'That code isn’t valid. Make sure the whole code was copied.'; return; }
-  const media = Array.isArray(d.m) ? d.m.map(m => ({ id: uid(), type: m.type, dataUrl: m.dataUrl, name: m.name, addedAt: Date.now() })) : [];
-  const p = {
-    id: uid(),
-    name: d.n || 'Shared Chart',
-    colorAName: d.an || 'Color A', colorAHex: d.ah || '#f5e6c8',
-    colorBName: d.bn || 'Color B', colorBHex: d.bh || '#2a7f7f',
-    adcSymbol: d.s || '⚓', reversible: !!d.rev,
-    totalRows: d.rows, stitches: d.cols,
-    chartGrid: { rows: d.rows, cols: d.cols, cells: d.cells }, chartSource: 'grid', chartImage: null,
-    currentRow: 1, currentStitch: 1, media
-  };
+  const p = cleanProject({ name: d.n || 'Shared chart', colorAName: d.an, colorAHex: d.ah, colorBName: d.bn, colorBHex: d.bh, adcSymbol: d.s, reversible: d.rev,
+    totalRows: d.rows, stitches: d.cols, chartGrid: { cells: d.cells }, changes: d.ch, media: d.m });
+  if (!p) { status.textContent = 'That code isn’t valid. Make sure the whole code was copied.'; return; }
+  await storeFiles(p);
   projects.push(p);
   await saveAll();
   renderList();
@@ -3261,24 +3394,16 @@ function refreshSharePanel(p) {
   document.getElementById('share-name-input').value = p ? (p.name || '') : '';
   document.getElementById('share-include-media').checked = false;
   document.getElementById('share-code-hint').textContent = (p && p.chartGrid)
-    ? 'Tap Generate, then copy or send the code. The other person pastes it into Import Shared Chart. Only the chart is shared, never your row or stitch progress.'
+    ? 'Tap Generate, then copy or send the code. The other person opens Import a code on their home screen and pastes it in. Only the chart is shared, never your row or stitch progress.'
     : 'Import a chart first, then generate a share code.';
 }
-
-// ── INIT ─────────────────────────────────────────────────────────────────
-(async () => {
-  await loadAll();
-  await loadSettings();
-  await loadCustomColors();
-  syncWindowViewUI();
-  renderList();
-})();
 
 // ── SAVE ON APP CLOSE / BACKGROUND ──────────────────────────────────────
 // Android WebView fires visibilitychange when the app is backgrounded and
 // pagehide when the WebView is being destroyed.  Both use synchronous
 // localStorage so the write completes before the process is suspended.
 function saveAllSync() {
+  if (!appLoaded) return; // never overwrite saved projects with an empty list during start-up
   // Synchronous save for app-backgrounded / destroyed events.
   // Uses window.storage (the Java StorageBridge), falling back to localStorage.
   function syncSet(key, value) {
@@ -3290,14 +3415,371 @@ function saveAllSync() {
       }
     } catch(e) { try { localStorage.setItem(key, value); } catch(e2) {} }
   }
-  syncSet('mc_projects', JSON.stringify(projects));
+  syncSet('mc_projects', serialProjects());
   syncSet('mc_settings', JSON.stringify(settings));
 }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') saveAllSync();
 });
 window.addEventListener('pagehide', saveAllSync);
+window.saveNow = saveAllSync;
 
+</script>
+<script>
+// ═══════════════════════════ v2 ═══════════════════════════
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const num = (v, d) => { v = parseFloat(v); return isFinite(v) ? v : d; };
+const clampI = (v, lo, hi, d) => { v = parseInt(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
+const isGridP = p => !!(p && p.chartSource === 'grid' && p.chartGrid);
+const lumHex = h => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) / 255; };
+const on = (id, ev, f) => $(id).addEventListener(ev, f);
+
+// ── Photos, videos and chart images live in IndexedDB ───────────────────
+// localStorage tops out around 5 MB for everything, and once it was full
+// every later save of row progress failed. Only text stays there now.
+const DB = {
+  db: null,
+  open() { return this.db ? Promise.resolve(this.db) : new Promise((ok, no) => { const r = indexedDB.open('mosaic-files', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => { this.db = r.result; ok(this.db); }; r.onerror = () => no(r.error); }); },
+  async tx(mode, fn) { const db = await this.open(); return new Promise((ok, no) => { const t = db.transaction('f', mode), q = fn(t.objectStore('f')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); },
+  put(k, v) { return this.tx('readwrite', s => s.put(v, k)); }, get(k) { return this.tx('readonly', s => s.get(k)); }, del(k) { return this.tx('readwrite', s => s.delete(k)); }
+};
+// Not fetch(): it is blocked for data: URLs on some file:// WebViews.
+function dataToBlob(u) { const i = u.indexOf(','), b = atob(u.slice(i + 1)), a = new Uint8Array(b.length); for (let k = 0; k < b.length; k++) a[k] = b.charCodeAt(k); return new Blob([a], { type: (u.slice(5, i).split(';')[0]) || 'application/octet-stream' }); }
+function blobToData(b) { return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(b); }); }
+function serialProjects() { return JSON.stringify(projects, function (k, v) { return k[0] === '_' || (k === 'chartImage' && this.imgDb) ? undefined : v; }); }
+async function storeFiles(p) {
+  let ch = false;
+  for (const m of p.media || []) if (m.dataUrl) { try { await DB.put(m.id, dataToBlob(m.dataUrl)); delete m.dataUrl; ch = true; } catch (e) {} }
+  if (p.chartImage && !p.imgDb) { try { await DB.put('img:' + p.id, p.chartImage); p.imgDb = 1; ch = true; } catch (e) {} }
+  return ch;
+}
+async function mediaData(m) { if (m.dataUrl) return m.dataUrl; const b = await DB.get(m.id); return b ? blobToData(b) : null; }
+async function dropFiles(p) { try { for (const m of p.media || []) await DB.del(m.id); await DB.del('img:' + p.id); } catch (e) {} }
+let appLoaded = false;
+saveAll = async function () {
+  if (!appLoaded) return;
+  try { await store.set('mc_projects', serialProjects()); } catch (e) { toast('Couldn’t save: this phone’s app storage is full. Make a backup, then delete an old project.', 5000); }
+};
+async function shrinkImage(file, max) {
+  const u = URL.createObjectURL(file);
+  try { const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+    const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return await new Promise(r => c.toBlob(r, 'image/jpeg', .88));
+  } finally { URL.revokeObjectURL(u); }
+}
+let mediaUrls = [];
+renderMediaGrid = async function (p) {
+  const grid = $('media-grid'), media = p.media || []; mediaUrls.forEach(u => URL.revokeObjectURL(u)); mediaUrls = [];
+  $('media-empty-state').style.display = media.length ? 'none' : ''; grid.innerHTML = '';
+  for (const m of media) {
+    const item = document.createElement('div'); item.className = 'media-item'; grid.appendChild(item);
+    const v = m.type === 'video', el = document.createElement(v ? 'video' : 'img'); if (v) { el.muted = true; el.playsInline = true; el.controls = true; } else el.alt = m.name || 'Progress photo'; item.appendChild(el);
+    const d = document.createElement('span'); d.className = 'media-type-badge'; d.textContent = new Date(m.addedAt || Date.now()).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); if (!v) item.appendChild(d);
+    const del = document.createElement('button'); del.className = 'media-del'; del.textContent = '×'; del.setAttribute('aria-label', 'Remove'); item.appendChild(del);
+    del.onclick = () => { if (!confirm('Remove this item?')) return; p.media = p.media.filter(x => x !== m); DB.del(m.id).catch(() => {}); saveAll(); renderMediaGrid(p); };
+    if (m.dataUrl) el.src = m.dataUrl; else DB.get(m.id).then(b => { if (b) { const u = URL.createObjectURL(b); mediaUrls.push(u); el.src = u; } }).catch(() => {});
+  }
+};
+
+// ── Files out of the app ─────────────────────────────────────────────────
+async function saveFile(data, name, mime) {
+  const blob = data instanceof Blob ? data : new Blob([data], { type: mime });
+  if (window.NativeBridge && NativeBridge.saveFile) { NativeBridge.saveFile((await blobToData(blob)).split(',')[1], name, mime); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Saved ' + name);
+}
+const fname = p => (p.name.replace(/[^\p{L}\p{N}\- ]+/gu, '').trim() || 'mosaic');
+
+// ── Yarn colors: two slots, each of which can change yarn at a row ───────
+function yarnAt(p, row, slot) {
+  let y = slot === 'B' ? { hex: p.colorBHex, name: p.colorBName } : { hex: p.colorAHex, name: p.colorAName }, best = 0;
+  for (const c of p.changes || []) if (c.slot === slot && c.row <= row && c.row > best) { best = c.row; y = c; }
+  return y;
+}
+function rowSlot(p, row) {
+  if (!isGridP(p)) return activeColor(row);
+  const g = p.chartGrid, r = g.rows - row; if (r < 0 || r >= g.rows) return 'A';
+  return g.rowBand && g.rowBand[r] ? g.rowBand[r] : (g.cells[r][0] >= 2 ? 'B' : 'A');
+}
+// The yarn you SEE at a chart cell: its own row's, unless the ✕ above covers it.
+function seenHex(p, g, r, c) { let s = r; if (r > 0 && g.cells[r - 1][c] & 1) s = r - 1; return yarnAt(p, g.rows - s, g.cells[s][c] >= 2 ? 'B' : 'A').hex; }
+function drawPic(cv, p, g) {
+  g = g || (isGridP(p) ? p.chartGrid : null); const x = cv.getContext('2d');
+  if (!g) { cv.width = cv.height = 72; for (let i = 0; i < 12; i++) { x.fillStyle = i % 2 ? p.colorAHex : p.colorBHex; x.fillRect(0, i * 6, 72, 6); } if (p.chartImage) { const im = new Image(); im.onload = () => { const k = Math.max(144 / im.width, 144 / im.height); cv.width = cv.height = 144; cv.getContext('2d').drawImage(im, (144 - im.width * k) / 2, (144 - im.height * k) / 2, im.width * k, im.height * k); }; im.src = p.chartImage; } return; }
+  cv.width = g.cols; cv.height = g.rows; const im = x.createImageData(g.cols, g.rows), memo = {};
+  for (let r = 0; r < g.rows; r++) for (let c = 0; c < g.cols; c++) { const h = seenHex(p, g, r, c), n = memo[h] || (memo[h] = parseInt(h.slice(1), 16)), i = (r * g.cols + c) * 4; im.data[i] = n >> 16; im.data[i + 1] = n >> 8 & 255; im.data[i + 2] = n & 255; im.data[i + 3] = 255; }
+  x.putImageData(im, 0, 0); cv.style.imageRendering = g.cols > 90 ? 'auto' : '';
+}
+
+// ── Chart rules ──────────────────────────────────────────────────────────
+// Two things can't be worked in overlay mosaic: a ✕ in row 1 (nothing below
+// to work into) and a ✕ directly above another ✕.
+function chartIssues(g) { const o = []; for (let r = 0; r < g.rows; r++) for (let c = 0; c < g.cols; c++) if (g.cells[r][c] & 1 && (r === g.rows - 1 || (r > 0 && g.cells[r - 1][c] & 1))) o.push([r, c]); return o; }
+function fixIssues(g) { let n = 0; for (let c = 0; c < g.cols; c++) for (let r = g.rows - 1; r >= 0; r--) if (g.cells[r][c] & 1 && (r === g.rows - 1 || g.cells[r + 1][c] & 1)) { g.cells[r][c] &= 2; n++; } return n; }
+
+// ── Runs and written instructions ────────────────────────────────────────
+function runsOf(p, row) {
+  const g = p.chartGrid, a = g.cells[g.rows - row], o = []; if (!a) return o;
+  for (let s = 1; s <= g.cols; s++) { const x = a[g.cols - s] & 1, l = o[o.length - 1]; if (l && l.x === x) l.b = s; else o.push({ x, a: s, b: s }); }
+  return o;
+}
+const terms = () => settings.terms === 'uk' ? ['dc', 'tr'] : ['sc', 'dc'];
+function rowText(p, row) {
+  const t = terms(), k = runsOf(p, row).map(u => (u.b - u.a + 1) + ' ' + t[u.x]), out = [];
+  for (let i = 0; i < k.length;) {
+    let best = null;
+    for (let L = 2; L <= 16 && i + 2 * L <= k.length; L++) { let n = 1; while (i + (n + 1) * L <= k.length && k.slice(i, i + L).every((v, j) => v === k[i + n * L + j])) n++; const sv = (n - 1) * L; if (n > 1 && (!best || sv > best.sv)) best = { L, n, sv }; }
+    if (best) { out.push('[' + k.slice(i, i + best.L).join(', ') + '] × ' + best.n); i += best.L * best.n; } else out.push(k[i++]);
+  }
+  return out.join(', ');
+}
+function patternText(p) {
+  const t = terms(), L = [p.name, p.stitches + ' stitches × ' + p.totalRows + ' rows, overlay mosaic crochet', '', t[0] + ' = single crochet in the back loop (US terms)'.replace('single crochet', settings.terms === 'uk' ? 'double crochet' : 'single crochet').replace('US', settings.terms === 'uk' ? 'UK' : 'US'),
+    t[1] + ' = ' + (settings.terms === 'uk' ? 'treble' : 'double crochet') + ' in the front loop two rows below (the ✕ on the chart)', 'Read the chart from the bottom up, right to left on every row.', ''];
+  for (let r = 1; r <= p.totalRows; r++) { const n = p.rowNotes && p.rowNotes[r]; L.push('Row ' + r + ' (' + yarnAt(p, r, rowSlot(p, r)).name + '): ' + rowText(p, r) + (n ? '  — Note: ' + n : '')); }
+  if (p.notes) L.push('', 'Notes', p.notes); return L.join('\n');
+}
+
+// ── Position, undo, daily log ────────────────────────────────────────────
+const dayKey = d => { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const absPos = p => p.done ? p.totalRows * p.stitches : (p.currentRow - 1) * p.stitches + p.currentStitch - 1;
+const pctOf = p => { const v = absPos(p) / (p.totalRows * p.stitches) * 100; return p.done ? 100 : Math.max(0, Math.min(99, Math.floor(v))); };
+function logDelta(p, d) { if (!d) return; p.log = p.log || {}; const k = dayKey(); p.log[k] = Math.max(0, (p.log[k] || 0) + d); }
+function setPos(p, row, st, o) {
+  o = o || {}; const a0 = absPos(p); (p._h = p._h || []).push({ r: p.currentRow, s: p.currentStitch, d: !!p.done, log: p.log ? p.log[dayKey()] || 0 : 0 }); if (p._h.length > 100) p._h.shift();
+  p.done = !!o.done; p.currentRow = row; p.currentStitch = st; p.touched = Date.now(); if (!o.jump) logDelta(p, absPos(p) - a0);
+  saveAll(); renderTracker();
+}
+function undoPos() { const p = getProject(activeId), h = p && p._h && p._h.pop(); if (!h) { toast('Nothing to undo'); return; } p.currentRow = h.r; p.currentStitch = h.s; p.done = h.d; (p.log = p.log || {})[dayKey()] = h.log; saveAll(); renderTracker(); }
+function finishRow() { const p = getProject(activeId); if (!p || p.done) return; if (p.currentRow >= p.totalRows) { setPos(p, p.totalRows, p.stitches, { done: true }); toast('That’s the last row. Beautiful work!', 3500); } else setPos(p, p.currentRow + 1, 1); }
+function curRun(p) { const R = runsOf(p, p.currentRow); return [R, R.findIndex(u => p.currentStitch >= u.a && p.currentStitch <= u.b)]; }
+on('tb-undo', 'click', undoPos); on('tb-row', 'click', finishRow);
+on('tb-next', 'click', () => { const p = getProject(activeId); if (!p || p.done) return; let end = p.currentStitch; if (isGridP(p)) { const [R, i] = curRun(p); if (i >= 0) end = R[i].b; } if (end >= p.stitches) finishRow(); else setPos(p, p.currentRow, end + 1); });
+on('run-list', 'click', e => { const b = e.target.closest('[data-s]'); if (b) setPos(getProject(activeId), getProject(activeId).currentRow, +b.dataset.s); });
+let lastTap = { t: 0 };
+function gridTap(p, row, st) { const n = Date.now(); if (n - lastTap.t < 350 && Math.abs(lastTap.row - row) < 2 && Math.abs(lastTap.st - st) < 2) { lastTap = { t: 0 }; setPos(p, row, st, { jump: true }); toast('Jumped to row ' + row + ', stitch ' + st + '. Undo takes you back.'); } else lastTap = { t: n, row, st }; }
+const renderTracker0 = renderTracker;
+renderTracker = function () {
+  renderTracker0(); const p = getProject(activeId); if (!p) return; const g = isGridP(p), t = terms(), a = yarnAt(p, p.currentRow, 'A'), b = yarnAt(p, p.currentRow, 'B');
+  [['a', a], ['b', b]].forEach(([k, y]) => { $('color-half-' + k).style.background = y.hex; $('color-label-' + k).textContent = y.name; });
+  $('run-box').style.display = g || (p.rowNotes && p.rowNotes[p.currentRow]) ? '' : 'none'; $('tb-next').disabled = $('tb-row').disabled = !!p.done;
+  const note = p.rowNotes && p.rowNotes[p.currentRow]; $('row-note').style.display = note ? '' : 'none'; $('row-note').textContent = note || '';
+  if (!g) { $('run-now').innerHTML = $('run-list').innerHTML = ''; $('tb-next').textContent = p.done ? 'Finished' : 'Next stitch'; return; }
+  const [R, i] = curRun(p), u = R[i], nx = R[i + 1], len = v => v.b - v.a + 1;
+  if (p.done) { $('run-now').innerHTML = '<b>Finished</b><span>Every row is worked.</span>'; $('run-list').innerHTML = ''; $('tb-next').textContent = 'Finished'; return; }
+  $('run-now').innerHTML = u ? `<b>${u.b - p.currentStitch + 1} ${t[u.x]}</b><span>${nx ? 'then ' + len(nx) + ' ' + t[nx.x] : 'then the row is done'}</span>` : '';
+  $('run-list').innerHTML = R.map((v, k) => `<button class="run${k < i ? ' dn' : k === i ? ' cur' : ''}" data-s="${v.a}">${len(v)} ${t[v.x]}<small>${v.a === v.b ? v.a : v.a + '–' + v.b}</small></button>`).join('');
+  $('tb-next').textContent = u ? 'Worked ' + (u.b - p.currentStitch + 1) + ' ' + t[u.x] : 'Next';
+  const c = $('run-list').querySelector('.cur'); if (c) $('run-list').scrollLeft = c.offsetLeft - $('run-list').offsetLeft - 60;
+};
+
+// ── Navigation ───────────────────────────────────────────────────────────
+const TITLES = { home: 'Mosaic Tracker', list: 'My projects', import: 'Import a chart', project: 'Project', media: 'Photos', settings: 'Settings', form: 'Project settings', 'photo-bw': 'Design from photo', 'photo-chart': 'Design from photo', newchart: 'Draw a chart', editor: 'Edit chart', written: 'Written rows', yarn: 'Yarn & size', colors: 'Yarn changes', log: 'Timer & progress', notes: 'Notes', share: 'Share & export', backup: 'Backup' };
+let screenNow = 'home', settingsFrom = 'home';
+const showScreen0 = showScreen;
+showScreen = function (id) {
+  if (id === 'settings' && screenNow !== 'settings') settingsFrom = screenNow;
+  showScreen0(id); screenNow = id; const p = getProject(activeId); $('nav-back').style.display = 'flex'; $('nav-back').style.visibility = id === 'home' ? 'hidden' : ''; $('btn-settings').style.display = 'flex'; $('btn-settings').style.visibility = id === 'home' || id === 'list' || id === 'tracker' ? '' : 'hidden';
+  $('nav-title').textContent = id === 'tracker' && p ? p.name : id === 'form' && !editingId ? 'New project' : TITLES[id] || ''; $('tbar').classList.toggle('on', id === 'tracker');
+  if (id === 'home') renderHome(); if (id === 'tracker') renderTracker(); if (id === 'list') renderList(); keepAwake(id === 'tracker'); scrollTo(0, 0);
+};
+function goBack() {
+  if (document.querySelector('.color-picker-pop.open')) { document.querySelectorAll('.color-picker-pop.open').forEach(e => e.classList.remove('open')); return true; }
+  if ($('emoji-picker-pop').classList.contains('open')) { closeEmojiPicker(); return true; }
+  const s = screenNow; if (s === 'home') return false;
+  if (s === 'editor') { if (ED.dirty && !confirm('Leave without saving your chart changes?')) return true; ED.dirty = false; openProjectScreen(activeId); }
+  else if (s === 'photo-chart') { showScreen('photo-bw'); renderPhotoBwPreview(); }
+  else if (s === 'form') editingId ? openProjectScreen(editingId) : showScreen('list');
+  else if (s === 'settings') showScreen(settingsFrom);
+  else if (s === 'project') showScreen('list');
+  else if (['tracker', 'media', 'written', 'yarn', 'colors', 'log', 'notes', 'share'].includes(s)) openProjectScreen(activeId);
+  else showScreen('home');
+  return true;
+}
+window.goBack = goBack; on('nav-back', 'click', goBack);
+let wakeL = null;
+function keepAwake(v) { v = v && settings.awake !== false; if (window.NativeBridge && NativeBridge.keepOn) { NativeBridge.keepOn(!!v); return; } try { if (v && navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { if (wakeL) wakeL.release(); wakeL = l; }).catch(() => {}); else if (wakeL) { wakeL.release(); wakeL = null; } } catch (e) {} }
+
+// ── Home and project list ────────────────────────────────────────────────
+function heroPaint() { const cv = $('home-cv'), W = cv.clientWidth || 360, cs = 10, H = 150, dp = Math.min(3, devicePixelRatio || 1); cv.width = W * dp; cv.height = H * dp; const x = cv.getContext('2d'); x.scale(dp, dp); const acc = settings.accentColor || DEFAULT_ACCENT, o = Math.floor(W / cs / 2); for (let r = 0; r < H / cs; r++) for (let c = 0; c <= W / cs; c++) { x.fillStyle = mosaicMotif(c - o + 8, r + 1) ? acc : '#f5e6c8'; x.fillRect(c * cs, r * cs, cs, cs); x.fillStyle = 'rgba(16,19,42,.07)'; x.fillRect(c * cs, r * cs + cs - 1, cs, 1); } }
+const recent = () => [...projects].sort((a, b) => (b.touched || 0) - (a.touched || 0));
+function renderHome() {
+  heroPaint(); $('home-count').textContent = projects.length ? projects.length + ' project' + (projects.length > 1 ? 's' : '') + ' on this phone' : 'Track a chart you already have';
+  const p = recent().find(q => q.touched && !q.done), h = $('home-cont'); h.innerHTML = ''; if (!p) return;
+  h.innerHTML = `<button class="cont"><canvas></canvas><span class="grow"><small>Carry on with</small><b>${esc(p.name)}</b><small>Row ${p.currentRow} of ${p.totalRows}, ${pctOf(p)}% done</small><span class="bar2" style="display:block"><i style="width:${pctOf(p)}%"></i></span></span></button>`;
+  drawPic(h.querySelector('canvas'), p); h.firstChild.onclick = () => openTracker(p.id);
+}
+let listQ = '', menuFor = null;
+renderList = function () {
+  const L = $('project-list'); L.innerHTML = ''; $('empty-state').style.display = projects.length ? 'none' : ''; $('list-tools').style.display = projects.length > 3 ? '' : 'none';
+  const s = settings.sort || 'recent', a = (s === 'recent' ? recent() : [...projects].sort((x, y) => s === 'name' ? x.name.localeCompare(y.name) : pctOf(y) - pctOf(x))).filter(p => p.name.toLowerCase().includes(listQ));
+  a.forEach(p => {
+    const d = document.createElement('div'); d.className = 'project-card'; d.tabIndex = 0;
+    d.innerHTML = `<canvas></canvas><div class="project-info"><div class="project-name">${esc(p.name)}</div><div class="project-meta">${p.stitches} stitches, ${p.totalRows} rows</div><div class="project-progress">${p.done ? 'Finished' : 'Row ' + p.currentRow + ', ' + pctOf(p) + '%'}</div><div class="bar2"><i style="width:${pctOf(p)}%"></i></div></div><button class="icb" aria-label="More options">${ico('dots')}</button>`;
+    drawPic(d.querySelector('canvas'), p); d.onclick = () => openProjectScreen(p.id); d.onkeydown = e => { if (e.key === 'Enter' && e.target === d) openProjectScreen(p.id); };
+    d.querySelector('.icb').onclick = e => { e.stopPropagation(); menuFor = menuFor === p.id ? null : p.id; renderList(); }; L.appendChild(d);
+    if (menuFor === p.id) { const m = document.createElement('div'); m.className = 'pmenu'; m.innerHTML = '<button class="b">Duplicate</button><button class="b">Restart</button><button class="b warn">Delete</button>'; const [du, re, de] = m.children;
+      du.onclick = () => duplicate(p); re.onclick = () => { if (confirm(`Start “${p.name}” again from row 1?`)) { p.currentRow = p.currentStitch = 1; p.done = false; p._h = []; menuFor = null; saveAll(); renderList(); } };
+      de.onclick = () => { if (confirm(`Delete “${p.name}”? This can’t be undone.`)) { projects = projects.filter(x => x !== p); dropFiles(p); menuFor = null; saveAll(); renderList(); } }; L.appendChild(m); }
+  });
+};
+async function duplicate(p) { const q = JSON.parse(JSON.stringify(p, (k, v) => k[0] === '_' ? undefined : v)); Object.assign(q, { id: uid(), name: p.name + ' copy', media: [], log: {}, sess: [], tm: null, currentRow: 1, currentStitch: 1, done: false, stitchMarker: null, touched: Date.now(), imgDb: 0 }); projects.push(q); await storeFiles(q); menuFor = null; saveAll(); renderList(); toast('Duplicated'); }
+on('list-q', 'input', e => { listQ = e.target.value.trim().toLowerCase(); renderList(); }); on('list-sort', 'change', e => { settings.sort = e.target.value; saveSettings(); renderList(); });
+const openProject0 = openProjectScreen;
+openProjectScreen = function (id) {
+  openProject0(id); const p = getProject(id); if (!p) return; drawPic($('project-cv'), p); $('project-bar').style.width = pctOf(p) + '%';
+  $('project-track-desc').textContent = p.done ? 'Finished' : 'Row ' + p.currentRow + ' of ' + p.totalRows + ', ' + pctOf(p) + '% done'; const n = (p.media || []).length; $('project-media-desc').textContent = n ? n + ' saved' : 'Add progress shots';
+  document.querySelectorAll('[data-to="editor"],[data-to="written"]').forEach(b => b.style.display = isGridP(p) ? '' : 'none'); $('nav-title').textContent = 'Project';
+};
+document.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { const p = getProject(activeId); if (!p) return; const k = b.dataset.to; showScreen(k); ({ editor: edOpen, written: renderWritten, yarn: renderYarn, colors: renderColors, log: renderLog, notes: renderNotes, share: () => { $('x-png').style.display = $('x-txt').style.display = isGridP(p) ? '' : 'none'; refreshSharePanel(p); } })[k](p); });
+on('btn-hub-edit', 'click', () => openForm(activeId)); on('btn-home-import', 'click', () => showScreen('import')); on('btn-home-backup', 'click', () => showScreen('backup')); on('btn-home-draw', 'click', ncOpen);
+
+// ── New chart ────────────────────────────────────────────────────────────
+// Each preset says which yarn shows at (stitch, row); the overlay builder then
+// works out which cells need a ✕ to make that picture.
+const PATS = [
+  ['Stripes', null], ['Diamonds', (x, y) => mosaicMotif(x, y, 16)], ['Zigzag', (x, y) => ((y + Math.abs(x % 12 - 6)) >> 2) % 2],
+  ['Checks', (x, y) => ((x / 6 | 0) + (y / 6 | 0)) % 2], ['Lattice', (x, y) => { const a = ((x - y) % 12 + 12) % 12, b = (x + y) % 12; return a < 2 || b < 2 ? 1 : 0; }],
+  ['Steps', (x, y) => ((x / 3 | 0) + (y / 4 | 0)) % 4 < 2 ? 1 : 0], ['Greek key', (x, y) => +('1111111101000001010111010101010101010001011111110000000000000000'[(7 - (y >> 1) % 8) * 8 + (x >> 1) % 8])],
+  ['Squares', (x, y) => { const d = Math.max(Math.abs(x % 14 - 6.5), Math.abs(y % 14 - 6.5)) | 0; return d < 2 || (d > 3 && d < 6) ? 1 : 0; }]];
+const PAIRS = [['#f5e6c8', '#2a7f7f', 'Cream', 'Teal'], ['#f6efe4', '#27305e', 'Ivory', 'Navy'], ['#f2d5c4', '#7b2d43', 'Blush', 'Burgundy'], ['#f3c14b', '#3b3f58', 'Mustard', 'Slate'], ['#dfe8d2', '#2f5d42', 'Sage', 'Forest'], ['#efe7f6', '#6a3fa0', 'Lilac', 'Purple'], ['#ffffff', '#1c1c1e', 'White', 'Black'], ['#bfe0ea', '#b8432f', 'Sky', 'Rust']];
+let ncPat = 1, ncPair = 0;
+function patGrid(i, cols, rows) { const f = PATS[i][1], bin = new Uint8Array(cols * rows); for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const y = rows - 1 - r, x = cols - 1 - c; bin[r * cols + c] = f ? (f(x, y) ? 0 : 1) : (y % 2 === 0 ? 1 : 0); } return buildOverlayChartFromBinary(bin, cols, rows, false); }
+const pairCols = k => ({ colorAHex: PAIRS[k][0], colorBHex: PAIRS[k][1], colorAName: PAIRS[k][2], colorBName: PAIRS[k][3] });
+const splitBg = q => `background:linear-gradient(135deg,${q[0]} 50%,${q[1]} 50%)`;
+function ncRender() { const w = $('nc-pats'); w.innerHTML = PATS.map((q, i) => `<button class="pat${i === ncPat ? ' on' : ''}" data-i="${i}"><canvas></canvas>${q[0]}</button>`).join(''); w.querySelectorAll('canvas').forEach((cv, i) => drawPic(cv, pairCols(ncPair), patGrid(i, 24, 24))); $('nc-pals').innerHTML = PAIRS.map((q, i) => `<button class="pal${i === ncPair ? ' on' : ''}" data-i="${i}" aria-label="${q[2]} and ${q[3]}" style="${splitBg(q)}"></button>`).join(''); }
+function ncOpen() { $('nc-name').value = ''; ncRender(); showScreen('newchart'); }
+on('nc-pats', 'click', e => { const b = e.target.closest('[data-i]'); if (b) { ncPat = +b.dataset.i; ncRender(); } }); on('nc-pals', 'click', e => { const b = e.target.closest('[data-i]'); if (b) { ncPair = +b.dataset.i; ncRender(); } });
+on('nc-go', 'click', () => {
+  const cols = clampI($('nc-cols').value, 4, 300, 60), rows = clampI($('nc-rows').value, 4, 400, 60), g = patGrid(ncPat, cols, rows);
+  const p = Object.assign({ id: uid(), name: $('nc-name').value.trim() || PATS[ncPat][0] + ' design', totalRows: rows, stitches: cols, adcSymbol: '⚓', reversible: false, chartImage: null, chartGrid: g, chartSource: 'grid', currentRow: 1, currentStitch: 1, touched: Date.now() }, pairCols(ncPair));
+  projects.push(p); activeId = p.id; saveAll(); showScreen('editor'); edOpen(p);
+});
+
+// ── Chart editor ─────────────────────────────────────────────────────────
+const STAMPS = [['Heart', '.##...##.', '####.####', '#########', '#########', '.#######.', '..#####..', '...###...', '....#....'], ['Star', '....#....', '...###...', '...###...', '#########', '.#######.', '..#####..', '.###.###.', '.##...##.', '#.......#'], ['Diamond', '....#....', '...###...', '..##.##..', '.##...##.', '##..#..##', '.##...##.', '..##.##..', '...###...', '....#....'], ['Tree', '....#....', '...###...', '..#####..', '...###...', '..#####..', '.#######.', '..#####..', '.#######.', '#########', '....#....', '....#....'], ['Flower', '...###...', '..#####..', '.##.#.##.', '####.####', '###...###', '####.####', '.##.#.##.', '..#####..', '...###...'], ['Snowflake', '#...#...#', '.#..#..#.', '..#.#.#..', '...###...', '#########', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#'], ['Paw', '..##.##..', '..##.##..', '##.....##', '##.###.##', '..#####..', '.#######.', '.#######.', '..##.##..'], ['Mushroom', '...###...', '..#####..', '.##.####.', '#######.#', '#.#######', '...###...', '...###...', '..#####..']];
+const ED = { g: null, tool: 'B', cs: 12, ox: 0, oy: 0, undo: [], redo: [], mh: false, mv: false, raw: false, dirty: false, stamp: 0, last: 'B', pat: null };
+const HINTS = { A: 'Drag to paint. The app adds or removes ✕ stitches so your color shows. Two fingers move and zoom.', B: 'Drag to paint. The app adds or removes ✕ stitches so your color shows. Two fingers move and zoom.', X: 'Tap a cell to add or remove its ✕ stitch.', S: 'Tap the chart to place the stamp.', M: 'Drag to move around the chart.' };
+const cloneG = g => ({ rows: g.rows, cols: g.cols, cells: g.cells.map(r => r.slice()) });
+function edOpen(p) { Object.assign(ED, { p, g: cloneG(p.chartGrid), undo: [], redo: [], dirty: false }); $('ed-c').value = ED.g.cols; $('ed-r').value = ED.g.rows; edTools(); edFit(); edAfter(); $('ed-stamps').innerHTML = STAMPS.map((s, i) => `<button class="pat" data-i="${i}"><canvas width="11" height="11"></canvas>${s[0]}</button>`).join(''); $('ed-stamps').querySelectorAll('canvas').forEach((cv, i) => { const x = cv.getContext('2d'), s = STAMPS[i].slice(1); x.fillStyle = p.colorAHex; x.fillRect(0, 0, 11, 11); x.fillStyle = p.colorBHex; s.forEach((l, r) => [...l].forEach((ch, c) => { if (ch === '#') x.fillRect(c + 1, r + ((11 - s.length) >> 1), 1, 1); })); }); }
+function edTools() { const p = ED.p, T = [['A', `<i class="dot" style="background:${p.colorAHex}"></i>Paint A`], ['B', `<i class="dot" style="background:${p.colorBHex}"></i>Paint B`], ['X', '✕ Stitch'], ['S', 'Stamp'], ['M', ico('move') + 'Move']]; $('ed-tools').innerHTML = T.map(t => `<button class="b${ED.tool === t[0] ? ' on' : ''}" data-t="${t[0]}">${t[1]}</button>`).join('') + `<button class="b${ED.mh ? ' on' : ''}" data-t="mh">Mirror ↔</button><button class="b${ED.mv ? ' on' : ''}" data-t="mv">Mirror ↕</button><button class="b${ED.raw ? ' on' : ''}" data-t="raw">Show row yarn</button>`; $('ed-hint').textContent = HINTS[ED.tool]; }
+on('ed-tools', 'click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; if (t === 'mh' || t === 'mv' || t === 'raw') ED[t] = !ED[t]; else { ED.tool = t; if (t === 'A' || t === 'B') ED.last = t; } edTools(); edDraw(); });
+function edFit() { const w = $('ed-wrap'), g = ED.g; ED.cs = Math.max(1.5, Math.min(26, Math.min((w.clientWidth - 30) / g.cols, (w.clientHeight - 24) / g.rows))); ED.ox = (w.clientWidth - g.cols * ED.cs) / 2 + 12; ED.oy = (w.clientHeight - g.rows * ED.cs) / 2; }
+let edQ = 0; function edDraw() { if (!edQ) edQ = requestAnimationFrame(() => { edQ = 0; edPaint(); }); }
+function edPaint() {
+  const cv = $('ed-cv'), W = $('ed-wrap').clientWidth, H = $('ed-wrap').clientHeight, dp = Math.min(3, devicePixelRatio || 1), g = ED.g, p = ED.p, cs = ED.cs; if (!g || !W) return;
+  if (cv.width !== Math.round(W * dp) || cv.height !== Math.round(H * dp)) { cv.width = Math.round(W * dp); cv.height = Math.round(H * dp); } const x = cv.getContext('2d'); x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, W, H);
+  const c0 = Math.max(0, Math.floor(-ED.ox / cs)), c1 = Math.min(g.cols, Math.ceil((W - ED.ox) / cs)), r0 = Math.max(0, Math.floor(-ED.oy / cs)), r1 = Math.min(g.rows, Math.ceil((H - ED.oy) / cs));
+  for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) { const X = ED.ox + c * cs, Y = ED.oy + r * cs, h = ED.raw ? yarnAt(p, g.rows - r, g.cells[r][c] >= 2 ? 'B' : 'A').hex : seenHex(p, g, r, c); x.fillStyle = h; x.fillRect(X, Y, cs + .4, cs + .4);
+    if (g.cells[r][c] & 1 && cs >= 7) { const o = cs * .28; x.strokeStyle = lumHex(h) > .5 ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.7)'; x.lineWidth = Math.max(1, cs * .08); x.beginPath(); x.moveTo(X + o, Y + o); x.lineTo(X + cs - o, Y + cs - o); x.moveTo(X + cs - o, Y + o); x.lineTo(X + o, Y + cs - o); x.stroke(); } }
+  const line = (n, tot, vert) => { for (let i = n[0]; i <= n[1]; i++) { const ten = (tot - i) % 10 === 0; if (cs < 6 && !ten) continue; x.strokeStyle = ten ? 'rgba(20,20,30,.55)' : 'rgba(128,128,140,.35)'; x.lineWidth = 1; x.beginPath(); const v = (vert ? ED.ox : ED.oy) + i * cs; vert ? (x.moveTo(v, ED.oy + r0 * cs), x.lineTo(v, ED.oy + r1 * cs)) : (x.moveTo(ED.ox + c0 * cs, v), x.lineTo(ED.ox + c1 * cs, v)); x.stroke(); } };
+  line([c0, c1], g.cols, true); line([r0, r1], g.rows, false);
+  x.strokeStyle = '#ff2d2d'; x.lineWidth = 2; ED.bad.forEach(([r, c]) => { if (r >= r0 && r < r1 && c >= c0 && c < c1) x.strokeRect(ED.ox + c * cs + 1, ED.oy + r * cs + 1, Math.max(2, cs - 2), Math.max(2, cs - 2)); });
+  x.font = '600 11px system-ui,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; const st = cs >= 14 ? 1 : cs >= 3 ? 10 : 50; for (let r = r0; r < r1; r++) { const n = g.rows - r; if (n % st && n !== 1) continue; const Y = ED.oy + (r + .5) * cs; x.fillStyle = 'rgba(16,19,42,.8)'; x.fillRect(0, Y - 7, 26, 14); x.fillStyle = '#fff'; x.fillText(n, 3, Y + .5); }
+}
+function edAfter() { ED.bad = chartIssues(ED.g); const n = ED.bad.length; $('ed-check').innerHTML = n ? `<h3>${n} ✕ stitch${n > 1 ? 'es' : ''} can’t be worked</h3><p>Outlined in red. A ✕ can’t sit in row 1 or directly above another ✕.</p><div class="rowx"><button class="b p" id="ed-fix">Fix them for me</button></div>` : '<h3>Chart check passed</h3><p>Every stitch can be worked as overlay mosaic.</p>'; if (n) $('ed-fix').onclick = () => edOp(g => fixIssues(g)); $('ed-undo').disabled = !ED.undo.length; $('ed-redo').disabled = !ED.redo.length; edDraw(); }
+function edPush() { ED.undo.push(cloneG(ED.g)); if (ED.undo.length > 40) ED.undo.shift(); ED.redo = []; ED.dirty = true; }
+function edOp(fn) { edPush(); const r = fn(ED.g); if (r && r.cells) ED.g = r; edAfter(); }
+function setX(g, r, c, v) { if (!v) { g.cells[r][c] &= 2; return true; } if (r >= g.rows - 1) return false; g.cells[r][c] |= 1; g.cells[r + 1][c] &= 2; if (r > 0) g.cells[r - 1][c] &= 2; return true; }
+function paintCell(g, r, c, slot) { if (r < 0 || c < 0 || r >= g.rows || c >= g.cols) return true; const own = g.cells[r][c] >= 2 ? 'B' : 'A'; if (own === slot) { if (r > 0) g.cells[r - 1][c] &= 2; return true; } if (r === 0 || (g.cells[r - 1][c] >= 2 ? 'B' : 'A') !== slot) return false; return setX(g, r - 1, c, true); }
+const mirr = (r, c) => { const g = ED.g, o = [[r, c]]; if (ED.mh) o.push([r, g.cols - 1 - c]); if (ED.mv) o.slice().forEach(q => o.push([g.rows - 1 - q[0], q[1]])); return o; };
+function edAt(r, c) { const g = ED.g; mirr(r, c).forEach(([a, b]) => { if (a < 0 || b < 0 || a >= g.rows || b >= g.cols) return; if (ED.tool === 'X') { if (!setX(g, a, b, ED.xv) && ED.xv) toast('Row 1 can’t have a ✕: there’s no row below to work into.'); } else if (!paintCell(g, a, b, ED.tool) && a === 0) toast('The top row always shows its own yarn, since nothing covers it.'); }); }
+function edStamp(r, c) { const s = STAMPS[ED.stamp].slice(1), h = s.length, w = s[0].length; edPush(); mirr(r, c).forEach(([R, C]) => { for (let i = h - 1; i >= 0; i--) for (let j = 0; j < w; j++) if (s[i][j] === '#') paintCell(ED.g, R - (h >> 1) + i, C - (w >> 1) + j, ED.last); }); edAfter(); }
+(function () {
+  const cv = $('ed-cv'), P = new Map(); let last = null, stroke = false, z = null;
+  const at = e => { const b = cv.getBoundingClientRect(); return [Math.floor((e.clientY - b.top - ED.oy) / ED.cs), Math.floor((e.clientX - b.left - ED.ox) / ED.cs)]; };
+  const two = () => { const b = cv.getBoundingClientRect(), [p, q] = [...P.values()]; return { d: Math.hypot(p.x - q.x, p.y - q.y) || 1, x: (p.x + q.x) / 2 - b.left, y: (p.y + q.y) / 2 - b.top }; };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (P.size === 2) { if (stroke) { ED.g = ED.undo.pop(); stroke = false; edAfter(); } const t = two(); z = { d: t.d, cs: ED.cs, fx: (t.x - ED.ox) / ED.cs, fy: (t.y - ED.oy) / ED.cs }; last = null; return; } if (P.size > 2) return;
+    last = at(e); if (ED.tool === 'M') return; const [r, c] = last; if (r < 0 || c < 0 || r >= ED.g.rows || c >= ED.g.cols) { last = null; return; } if (ED.tool === 'S') return;
+    edPush(); stroke = true; ED.xv = !(ED.g.cells[r][c] & 1); edAt(r, c); edDraw(); });
+  cv.addEventListener('pointermove', e => { const o = P.get(e.pointerId); if (!o) return; const dx = e.clientX - o.x, dy = e.clientY - o.y; o.x = e.clientX; o.y = e.clientY;
+    if (P.size >= 2 && z) { const t = two(); ED.cs = Math.max(1.5, Math.min(60, z.cs * t.d / z.d)); ED.ox = t.x - z.fx * ED.cs; ED.oy = t.y - z.fy * ED.cs; edDraw(); return; }
+    if (ED.tool === 'M' && last) { ED.ox += dx; ED.oy += dy; edDraw(); return; } if (!stroke || !last) return; const n = at(e), k = Math.max(Math.abs(n[0] - last[0]), Math.abs(n[1] - last[1])); for (let i = 1; i <= k; i++) edAt(Math.round(last[0] + (n[0] - last[0]) * i / k), Math.round(last[1] + (n[1] - last[1]) * i / k)); if (k) { last = n; edDraw(); } });
+  const up = e => { if (!P.delete(e.pointerId)) return; if (ED.tool === 'S' && last && e.type === 'pointerup' && !z) edStamp(last[0], last[1]); if (stroke) { stroke = false; edAfter(); } if (!P.size) { z = null; last = null; } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { e.preventDefault(); const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, n = Math.max(1.5, Math.min(60, ED.cs * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); ED.ox = x - (x - ED.ox) * n / ED.cs; ED.oy = y - (y - ED.oy) * n / ED.cs; ED.cs = n; edDraw(); }, { passive: false });
+})();
+on('ed-stamps', 'click', e => { const b = e.target.closest('[data-i]'); if (!b) return; ED.stamp = +b.dataset.i; ED.tool = 'S'; edTools(); $('ed-stamps').querySelectorAll('.pat').forEach(q => q.classList.toggle('on', q === b)); $('ed-wrap').scrollIntoView({ block: 'center' }); });
+on('ed-undo', 'click', () => { if (ED.undo.length) { ED.redo.push(ED.g); ED.g = ED.undo.pop(); ED.dirty = true; edAfter(); } }); on('ed-redo', 'click', () => { if (ED.redo.length) { ED.undo.push(ED.g); ED.g = ED.redo.pop(); ED.dirty = true; edAfter(); } });
+on('ed-fit', 'click', () => { edFit(); edDraw(); }); on('ed-clear', 'click', () => edOp(g => { g.cells.forEach(r => r.forEach((v, c) => r[c] = v & 2)); }));
+on('ed-rep', 'click', () => { const g = ED.g, w = clampI($('ed-rw').value, 1, g.cols, 12); let h = clampI($('ed-rh').value, 2, g.rows, 12); h -= h % 2; $('ed-rw').value = w; $('ed-rh').value = h; edOp(q => { const t = cloneG(q); for (let r = 0; r < q.rows; r++) for (let c = 0; c < q.cols; c++) { const y = q.rows - 1 - r, x = q.cols - 1 - c, sy = y >= h && y % h === 0 ? 0 : y % h; q.cells[r][c] = (q.cells[r][c] & 2) | (t.cells[q.rows - 1 - sy][q.cols - 1 - x % w] & 1); } fixIssues(q); }); toast('Repeated across the chart'); });
+on('ed-size', 'click', () => { const g = ED.g, C = clampI($('ed-c').value, 4, 400, g.cols), R = clampI($('ed-r').value, 4, 600, g.rows); edOp(() => { const cells = [], top = g.cells[0][0] & 2; for (let r = 0; r < R; r++) { const sr = r - (R - g.rows), src = sr >= 0 ? g.cells[sr] : null, band = src ? src[0] & 2 : ((-sr) % 2 ? top ^ 2 : top), row = []; for (let c = 0; c < C; c++) { const sc = c - (C - g.cols); row.push(src && sc >= 0 ? src[sc] : band); } cells.push(row); } return { rows: R, cols: C, cells }; }); $('ed-c').value = C; $('ed-r').value = R; edFit(); edDraw(); });
+on('ed-save', 'click', () => { const p = ED.p, g = cloneG(ED.g); g.rowBand = g.cells.map(r => r[0] >= 2 ? 'B' : 'A'); p.chartGrid = g; p.totalRows = g.rows; p.stitches = g.cols; p.currentRow = Math.min(p.currentRow, g.rows); p.currentStitch = Math.min(p.currentStitch, g.cols); p._h = []; p.touched = Date.now(); if (p.stitchMarker && (p.stitchMarker.row > g.rows || p.stitchMarker.stitch > g.cols)) p.stitchMarker = null; ED.dirty = false; saveAll(); openProjectScreen(p.id); toast('Chart saved'); });
+
+// ── Written rows ─────────────────────────────────────────────────────────
+function renderWritten(p) { p = p || getProject(activeId); const t = terms(); $('wr-terms').value = settings.terms || 'us'; $('wr-help').textContent = `Work every row right to left. ${t[0]}: back loop only. ${t[1]}: front loop, two rows below. Tap a row to start there.`; let h = ''; for (let r = 1; r <= p.totalRows; r++) { const y = yarnAt(p, r, rowSlot(p, r)); h += `<div class="wrow${r === p.currentRow && !p.done ? ' cur' : r < p.currentRow || p.done ? ' dn' : ''}" data-r="${r}"><i class="dot" style="background:${y.hex}"></i><span><b>Row ${r}, ${esc(y.name)}:</b> ${rowText(p, r)}</span></div>`; } $('wr-list').innerHTML = h; const c = $('wr-list').querySelector('.cur'); if (c && p.currentRow > 5) c.scrollIntoView({ block: 'center' }); }
+on('wr-terms', 'change', e => { settings.terms = e.target.value; saveSettings(); renderWritten(); }); on('wr-go', 'change', e => { const c = $('wr-list').querySelector(`[data-r="${+e.target.value}"]`); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+on('wr-list', 'click', e => { const b = e.target.closest('[data-r]'), p = getProject(activeId); if (!b) return; const r = +b.dataset.r; if (r === p.currentRow || confirm('Move your tracker to row ' + r + '?')) { if (r !== p.currentRow) setPos(p, r, 1, { jump: true }); openTracker(p.id); } });
+on('wr-save', 'click', () => { const p = getProject(activeId); saveFile(patternText(p), fname(p) + '.txt', 'text/plain'); }); on('x-txt', 'click', () => $('wr-save').click());
+async function copyText(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast('Copied'); }
+on('wr-copy', 'click', () => copyText(patternText(getProject(activeId))));
+
+// ── Yarn and size ────────────────────────────────────────────────────────
+const WEIGHTS = [['Fingering / 4-ply', 2.6, 24, 28], ['Sport / 5-ply', 3.1, 21, 25], ['DK / 8-ply', 3.7, 18, 21], ['Worsted / 10-ply', 4.5, 14, 17], ['Bulky / 12-ply', 6.2, 10, 12]];
+function countYarn(p) { const m = new Map(); for (let r = 1; r <= p.totalRows; r++) { const y = yarnAt(p, r, rowSlot(p, r)), k = y.name + y.hex, o = m.get(k) || { name: y.name, hex: y.hex, sc: 0, dc: 0, rows: 0 }; let d = 0; if (isGridP(p) && r <= p.chartGrid.rows) p.chartGrid.cells[p.chartGrid.rows - r].forEach(v => d += v & 1); o.dc += d; o.sc += p.stitches - d; o.rows++; m.set(k, o); } return [...m.values()]; }
+function renderYarn(p) { $('y-w').innerHTML = WEIGHTS.map((w, i) => `<option value="${i}">${w[0]}</option>`).join(''); const y = p.yarn = p.yarn || { w: 3, cm: 4.5, s: 14, r: 17, ball: 180, tail: 15 }; $('y-w').value = y.w; [['y-s', 's'], ['y-r', 'r'], ['y-cm', 'cm'], ['y-ball', 'ball'], ['y-tail', 'tail']].forEach(([a, b]) => $(a).value = y[b]); yarnOut(p); }
+function yarnOut(p) { const y = p.yarn, w = p.stitches / y.s * 10, h = p.totalRows / y.r * 10, sz = (a, k) => `<div><small>${k}</small><b>${a.toFixed(0)} cm</b><small>${(a / 2.54).toFixed(1)} in</small></div>`; $('y-size').innerHTML = sz(w, 'Wide') + sz(h, 'Tall'); $('y-out').innerHTML = countYarn(p).map(o => { const m = ((o.sc + o.dc * 2) * y.cm + o.rows * y.tail * 2) / 100 * 1.1; return `<div class="line"><i class="dot" style="background:${o.hex}"></i><span><b>${esc(o.name)}</b><br>${o.sc.toLocaleString()} sc, ${o.dc.toLocaleString()} dc over ${o.rows} rows</span><span style="flex:none;text-align:right"><b>${Math.ceil(m / y.ball)} ball${Math.ceil(m / y.ball) > 1 ? 's' : ''}</b><br>${Math.ceil(m)} m</span></div>`; }).join(''); }
+[['y-s', 's'], ['y-r', 'r'], ['y-cm', 'cm'], ['y-ball', 'ball'], ['y-tail', 'tail']].forEach(([a, b]) => on(a, 'input', e => { const p = getProject(activeId), v = num(e.target.value, NaN); if (!(v > 0 || (b === 'tail' && v === 0))) return; p.yarn[b] = v; yarnOut(p); saveAll(); }));
+on('y-w', 'change', e => { const p = getProject(activeId), w = WEIGHTS[p.yarn.w = +e.target.value]; p.yarn.cm = w[1]; p.yarn.s = w[2]; p.yarn.r = w[3]; saveAll(); renderYarn(p); });
+
+// ── Yarn changes ─────────────────────────────────────────────────────────
+function renderColors(p) { p.changes = p.changes || []; p.changes.sort((a, b) => a.row - b.row); $('cc-list').innerHTML = `<div class="line"><i class="dot" style="background:${p.colorAHex}"></i><span><b>${esc(p.colorAName)}</b>, color A from the start</span></div><div class="line"><i class="dot" style="background:${p.colorBHex}"></i><span><b>${esc(p.colorBName)}</b>, color B from the start</span></div>` + p.changes.map((c, i) => `<div class="line"><i class="dot" style="background:${c.hex}"></i><span><b>${esc(c.name)}</b>, color ${c.slot} from row ${c.row}</span><button class="b" data-i="${i}">Remove</button></div>`).join(''); $('cc-pals').innerHTML = COLOR_PRESETS.slice(0, 18).map(h => `<button class="pal" data-h="${h}" aria-label="${h}" style="background:${h};width:42px"></button>`).join(''); if (!$('cc-row').value) $('cc-row').value = p.currentRow; drawPic($('cc-prev'), p); }
+on('cc-pals', 'click', e => { const b = e.target.closest('[data-h]'); if (b) { $('cc-hex').value = b.dataset.h; $('cc-pals').querySelectorAll('.pal').forEach(q => q.classList.toggle('on', q === b)); } });
+on('cc-add', 'click', () => { const p = getProject(activeId), row = clampI($('cc-row').value, 1, p.totalRows, 0), h = $('cc-hex').value; if (!row) { toast('Enter the row where the new yarn starts.'); return; } if (!isValidHex(h)) { toast('Pick a color, or enter a code like #E0A526.'); return; } const slot = $('cc-slot').value; p.changes = (p.changes || []).filter(c => !(c.row === row && c.slot === slot)); p.changes.push({ row, slot, hex: normalizeHex(h), name: $('cc-name').value.trim() || 'New yarn' }); $('cc-name').value = ''; saveAll(); renderColors(p); });
+on('cc-list', 'click', e => { const b = e.target.closest('[data-i]'), p = getProject(activeId); if (b) { p.changes.splice(+b.dataset.i, 1); saveAll(); renderColors(p); } });
+
+// ── Timer and progress ───────────────────────────────────────────────────
+const tmMs = p => p.tm ? p.tm.acc + (p.tm.t0 ? Date.now() - p.tm.t0 : 0) : 0, hms = ms => { const s = ms / 1000 | 0; return [s / 3600 | 0, (s / 60 | 0) % 60, s % 60].map(v => String(v).padStart(2, '0')).join(':'); }, dur = ms => { const m = Math.round(ms / 6e4); return m < 60 ? m + ' min' : (m / 60 | 0) + ' h ' + m % 60 + ' min'; };
+function paceOf(p) { let ms = 0, st = 0; (p.sess || []).forEach(s => { if (s.ms >= 6e4 && s.st > 0) { ms += s.ms; st += s.st; } }); return ms >= 3e5 ? st / (ms / 36e5) : 0; }
+function renderLog(p) { p = p || getProject(activeId); const t = p.tm, n = t ? Math.max(0, absPos(p) - t.p0) : 0; $('timer-v').textContent = hms(tmMs(p)); $('timer-s').textContent = t ? n + ' stitches this session. Keeps counting while the app is closed.' : 'Start it when you pick up your hook.'; $('tm-go').textContent = !t ? 'Start' : t.t0 ? 'Pause' : 'Resume'; $('tm-save').disabled = $('tm-drop').disabled = !t;
+  const pace = paceOf(p), left = p.totalRows * p.stitches - absPos(p), c = (b, s) => `<div><b>${b}</b><small>${s}</small></div>`; let days = 0, d = new Date(), L = p.log || {}; if (!L[dayKey(d)]) d.setDate(d.getDate() - 1); while (L[dayKey(d)]) { days++; d.setDate(d.getDate() - 1); }
+  $('log-stat').innerHTML = c(pctOf(p) + '%', 'done') + c(left.toLocaleString(), 'stitches left') + c(pace ? Math.round(pace) : '–', 'stitches an hour') + c(pace ? dur(left / pace * 36e5) : '–', pace ? 'left at your pace' : 'time left (save a 5-minute session)') + c((L[dayKey()] || 0).toLocaleString(), 'stitches today') + c(days, days === 1 ? 'day in a row' : 'days in a row');
+  const A = []; for (let i = 13; i >= 0; i--) { const q = new Date(); q.setDate(q.getDate() - i); A.push([L[dayKey(q)] || 0, q.getDate()]); } const mx = Math.max(1, ...A.map(a => a[0])); $('log-days').innerHTML = A.map(a => `<div title="${a[0]} stitches">${a[0] === mx && a[0] ? a[0] : ''}<i style="height:${a[0] / mx * 70}%"></i>${a[1]}</div>`).join('');
+  $('log-list').innerHTML = (p.sess || []).map((s, i) => [s, i]).reverse().map(([s, i]) => `<div class="line"><span><b>${new Date(s.d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</b><br>${dur(s.ms)}, ${s.st} stitches</span><button class="b" data-i="${i}">Delete</button></div>`).join('') || '<p>Saved sessions show up here.</p>'; }
+on('tm-go', 'click', () => { const p = getProject(activeId), t = p.tm; if (!t) p.tm = { d: Date.now(), acc: 0, t0: Date.now(), p0: absPos(p) }; else if (t.t0) { t.acc = tmMs(p); t.t0 = 0; } else t.t0 = Date.now(); saveAll(); renderLog(p); });
+on('tm-save', 'click', () => { const p = getProject(activeId), t = p.tm; if (!t) return; (p.sess = p.sess || []).push({ d: t.d, ms: tmMs(p), st: Math.max(0, absPos(p) - t.p0) }); p.tm = null; saveAll(); renderLog(p); }); on('tm-drop', 'click', () => { const p = getProject(activeId); if (p.tm && confirm('Discard this session?')) { p.tm = null; saveAll(); renderLog(p); } });
+on('log-list', 'click', e => { const b = e.target.closest('[data-i]'), p = getProject(activeId); if (b && confirm('Delete this session?')) { p.sess.splice(+b.dataset.i, 1); saveAll(); renderLog(p); } });
+setInterval(() => { const p = getProject(activeId); if (screenNow === 'log' && p && p.tm && p.tm.t0) $('timer-v').textContent = hms(tmMs(p)); }, 1000);
+
+// ── Notes ────────────────────────────────────────────────────────────────
+function renderNotes(p) { $('nt-all').value = p.notes || ''; $('nt-row').value = p.currentRow; const n = p.rowNotes || {}; $('nt-list').innerHTML = Object.keys(n).sort((a, b) => a - b).map(r => `<div class="line"><span><b>Row ${r}</b><br>${esc(n[r])}</span><button class="b" data-r="${r}">Remove</button></div>`).join(''); }
+on('nt-all', 'input', e => { const p = getProject(activeId); p.notes = e.target.value; saveAll(); }); on('nt-add', 'click', () => { const p = getProject(activeId), r = clampI($('nt-row').value, 1, p.totalRows, 0), t = $('nt-txt').value.trim(); if (!r || !t) { toast('Enter a row number and a reminder.'); return; } (p.rowNotes = p.rowNotes || {})[r] = t; $('nt-txt').value = ''; saveAll(); renderNotes(p); }); on('nt-list', 'click', e => { const b = e.target.closest('[data-r]'), p = getProject(activeId); if (b) { delete p.rowNotes[b.dataset.r]; saveAll(); renderNotes(p); } });
+
+// ── Export chart image ───────────────────────────────────────────────────
+on('x-png', 'click', () => { const p = getProject(activeId), g = p.chartGrid, cs = Math.max(6, Math.min(24, Math.floor(3600 / Math.max(g.cols, g.rows)))), M = 44, T = 70, W = g.cols * cs + 2 * M, H = g.rows * cs + T + 40, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#111'; x.font = 'bold 24px sans-serif'; x.fillText(p.name, M, 30); x.font = '15px sans-serif'; x.fillText(g.cols + ' stitches × ' + g.rows + ' rows   ✕ = overlay stitch, front loop two rows below', M, 54);
+  for (let r = 0; r < g.rows; r++) { const n = g.rows - r; for (let c = 0; c < g.cols; c++) { const h = yarnAt(p, n, g.cells[r][c] >= 2 ? 'B' : 'A').hex, X = M + c * cs, Y = T + r * cs; x.fillStyle = h; x.fillRect(X, Y, cs, cs); if (g.cells[r][c] & 1) { const o = cs * .22; x.strokeStyle = lumHex(h) > .5 ? '#000' : '#fff'; x.lineWidth = Math.max(1, cs * .09); x.beginPath(); x.moveTo(X + o, Y + o); x.lineTo(X + cs - o, Y + cs - o); x.moveTo(X + cs - o, Y + o); x.lineTo(X + o, Y + cs - o); x.stroke(); } } if (cs >= 11 || n % 5 === 0 || n === 1) { x.fillStyle = '#111'; x.font = Math.min(13, Math.max(9, cs * .7)) + 'px sans-serif'; x.textBaseline = 'middle'; x.textAlign = 'right'; x.fillText(n, M - 5, T + (r + .5) * cs); x.textAlign = 'left'; x.fillText(n, W - M + 5, T + (r + .5) * cs); } }
+  for (let i = 0; i <= g.cols; i++) { const t = (g.cols - i) % 10 === 0; x.strokeStyle = t ? '#333' : 'rgba(120,120,130,.5)'; x.lineWidth = t ? 1.5 : .6; x.beginPath(); x.moveTo(M + i * cs, T); x.lineTo(M + i * cs, T + g.rows * cs); x.stroke(); if (t && i < g.cols) { x.fillStyle = '#111'; x.textAlign = 'center'; x.font = '12px sans-serif'; x.fillText(g.cols - i, M + (i + .5) * cs, T + g.rows * cs + 14); } } for (let i = 0; i <= g.rows; i++) { const t = (g.rows - i) % 10 === 0; x.strokeStyle = t ? '#333' : 'rgba(120,120,130,.5)'; x.lineWidth = t ? 1.5 : .6; x.beginPath(); x.moveTo(M, T + i * cs); x.lineTo(M + g.cols * cs, T + i * cs); x.stroke(); }
+  cv.toBlob(b => b ? saveFile(b, fname(p) + '.png', 'image/png') : toast('Couldn’t make the image on this phone.')); });
+
+// ── Backup and restore ───────────────────────────────────────────────────
+const hex6 = (h, d) => isValidHex(h) ? normalizeHex(h) : d, str = (s, n, d) => typeof s === 'string' && s ? s.slice(0, n) : d;
+// Anything arriving from outside (backup file or share code) is checked field by field.
+function cleanProject(o) {
+  if (!o || typeof o !== 'object') return null; let R = clampI(o.totalRows, 1, 5000, 0), C = clampI(o.stitches, 1, 5000, 0), g = null; if (!R || !C) return null;
+  if (o.chartGrid && Array.isArray(o.chartGrid.cells)) { const q = o.chartGrid, rows = q.cells.length, cols = (q.cells[0] || []).length; if (rows && cols && rows <= 2000 && cols <= 2000 && q.cells.every(r => Array.isArray(r) && r.length === cols)) { g = { rows, cols, cells: q.cells.map(r => r.map(v => v & 3)) }; if (Array.isArray(q.rowBand) && q.rowBand.length === rows) g.rowBand = q.rowBand.map(b => b === 'B' ? 'B' : 'A'); } }
+  const im = typeof o.chartImage === 'string' && /^data:image\//.test(o.chartImage) ? o.chartImage : null, S = (a, f) => Array.isArray(a) ? a.map(f).filter(Boolean) : [], p = { id: str(o.id, 40, uid()).replace(/[^\w-]/g, '') || uid(), name: str(o.name, 120, 'Project'), totalRows: R, stitches: C, colorAName: str(o.colorAName, 60, 'Color A'), colorBName: str(o.colorBName, 60, 'Color B'), colorAHex: hex6(o.colorAHex, '#f5e6c8'), colorBHex: hex6(o.colorBHex, '#2a7f7f'), adcSymbol: str(o.adcSymbol, 8, '⚓'), reversible: !!o.reversible, chartGrid: g, chartImage: g ? null : im, chartSource: g ? 'grid' : im ? 'image' : null, currentRow: clampI(o.currentRow, 1, R, 1), currentStitch: clampI(o.currentStitch, 1, C, 1), done: !!o.done, touched: num(o.touched, Date.now()), notes: str(o.notes, 20000, '') };
+  p.changes = S(o.changes, c => c && isValidHex(c.hex) && +c.row > 0 ? { row: +c.row | 0, slot: c.slot === 'B' ? 'B' : 'A', hex: normalizeHex(c.hex), name: str(c.name, 40, 'New yarn') } : null); p.sess = S(o.sess, s => s && isFinite(s.ms) && isFinite(s.d) ? { d: +s.d, ms: +s.ms, st: num(s.st, 0) } : null); p.rowNotes = {}; Object.entries(o.rowNotes || {}).forEach(([k, v]) => { if (+k > 0 && typeof v === 'string') p.rowNotes[+k | 0] = v.slice(0, 200); }); p.log = {}; Object.entries(o.log || {}).forEach(([k, v]) => { if (/^\d{4}-\d\d-\d\d$/.test(k) && v > 0) p.log[k] = +v; });
+  if (o.stitchMarker && o.stitchMarker.row > 0) p.stitchMarker = { row: +o.stitchMarker.row, stitch: +o.stitchMarker.stitch || 1 }; if (o.yarn && ['w', 'cm', 's', 'r', 'ball', 'tail'].every(k => isFinite(o.yarn[k]))) p.yarn = { w: clampI(o.yarn.w, 0, 4, 3), cm: +o.yarn.cm, s: +o.yarn.s, r: +o.yarn.r, ball: +o.yarn.ball, tail: +o.yarn.tail };
+  p.media = S(o.media, m => m && typeof m.dataUrl === 'string' && /^data:(image|video)\//.test(m.dataUrl) ? { id: uid() + Math.random().toString(36).slice(2, 6), type: m.type === 'video' ? 'video' : 'image', name: str(m.name, 120, ''), addedAt: num(m.addedAt, Date.now()), dataUrl: m.dataUrl } : null); return p;
+}
+on('bk-save', 'click', async () => { const inc = $('bk-media').checked, out = []; toast('Preparing backup…'); for (const p of projects) { const q = JSON.parse(JSON.stringify(p, (k, v) => k[0] === '_' ? undefined : v)); delete q.imgDb; q.media = []; if (inc) for (const m of p.media || []) { const d = await mediaData(m).catch(() => null); if (d) q.media.push({ type: m.type, name: m.name, addedAt: m.addedAt, dataUrl: d }); } out.push(q); } saveFile(JSON.stringify({ app: 'mosaic-tracker', v: 2, saved: Date.now(), projects: out, settings, customColors }), 'mosaic-backup-' + dayKey() + '.json', 'application/json'); });
+on('bk-open', 'click', () => $('bk-file').click());
+on('bk-file', 'change', async e => { const f = e.target.files[0], M = $('bk-msg'); e.target.value = ''; if (!f) return; try { const d = JSON.parse(await f.text()); if (d.app !== 'mosaic-tracker' || !Array.isArray(d.projects)) throw 0; const L = d.projects.map(cleanProject).filter(Boolean), same = L.filter(p => getProject(p.id)).length; if (same && !confirm(same + ' of these projects ' + (same > 1 ? 'are' : 'is') + ' already on this phone and will be replaced. Continue?')) return;
+    for (const p of L) { const i = projects.findIndex(x => x.id === p.id); if (i >= 0) { if (!p.media.length) p.media = projects[i].media || []; projects[i] = p; } else projects.push(p); await storeFiles(p); } if (Array.isArray(d.customColors)) { customColors = [...new Set([...customColors, ...d.customColors.filter(isValidHex).map(normalizeHex)])].slice(0, 30); saveCustomColors(); renderCustomColors(); } await saveAll(); M.textContent = 'Restored ' + L.length + ' project' + (L.length === 1 ? '' : 's') + '.'; } catch (x) { M.textContent = 'That file isn’t a Mosaic Tracker backup.'; } });
+
+// ── Settings and start-up ────────────────────────────────────────────────
+function applyTheme() { const t = settings.theme || 'dark', l = t === 'light' || (t === 'system' && matchMedia('(prefers-color-scheme: light)').matches); document.documentElement.dataset.theme = l ? 'light' : 'dark'; document.documentElement.style.setProperty('--on-accent', lumHex(settings.accentColor || DEFAULT_ACCENT) > .62 ? '#15182f' : '#fff'); if (window.NativeBridge && NativeBridge.setBars) NativeBridge.setBars(l ? '#f5f7fc' : '#171b37', l); }
+const applyAccent0 = applyAccentColor; applyAccentColor = function (h) { applyAccent0(h); settings.accentColor = h; applyTheme(); };
+on('s-theme', 'change', e => { settings.theme = e.target.value; saveSettings(); applyTheme(); }); on('s-awake', 'change', e => { settings.awake = e.target.checked; saveSettings(); });
+on('btn-settings', 'click', () => { $('s-theme').value = settings.theme || 'dark'; $('s-awake').checked = settings.awake !== false; }); matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
+$('share-slot').appendChild($('share-code-panel')); addEventListener('resize', () => { if (screenNow === 'home') heroPaint(); if (screenNow === 'editor') edDraw(); });
+(async () => {
+  await loadAll(); await loadSettings(); applyTheme(); await loadCustomColors(); let ch = false;
+  for (const p of projects) { if (await storeFiles(p)) ch = true; if (p.imgDb && !p.chartImage) p.chartImage = await DB.get('img:' + p.id).catch(() => null) || null; }
+  appLoaded = true; if (ch) await saveAll(); syncWindowViewUI(); $('list-sort').value = settings.sort || 'recent'; showScreen('home');
+})();
 </script>
 </body>
 </html>

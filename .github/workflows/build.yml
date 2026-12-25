@@ -102,8 +102,8 @@ jobs:
               applicationId 'com.mosaictracker'
               minSdk 26
               targetSdk 36
-              versionCode 7
-              versionName '1.6'
+              versionCode 8
+              versionName '2.0'
             }
             signingConfigs {
               release {
@@ -142,6 +142,7 @@ jobs:
               android:allowBackup="true"
               android:usesCleartextTraffic="true"
               android:hardwareAccelerated="true"
+              android:enableOnBackInvokedCallback="false"
               android:supportsRtl="true">
               <activity
                 android:name=".MainActivity"
@@ -221,18 +222,44 @@ jobs:
           import android.webkit.WebViewClient;
           import android.app.Activity;
           import android.content.Intent;
+          import android.graphics.Color;
+          import android.graphics.Insets;
+          import android.os.Build;
+          import android.view.View;
+          import android.view.WindowInsets;
+          import android.view.WindowInsetsController;
+          import android.view.WindowManager;
+          import android.widget.FrameLayout;
 
           public class MainActivity extends Activity {
 
             private WebView webView;
             private ValueCallback<Uri[]> filePathCallback;
             private static final int FILE_CHOOSER_REQUEST = 1;
+            private static final int SAVE_FILE_REQUEST = 2;
+            private FrameLayout root;
+            private byte[] pendingSave;
 
             @Override
             protected void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
               webView = new WebView(this);
-              setContentView(webView);
+              root = new FrameLayout(this);
+              root.setBackgroundColor(Color.parseColor("#171b37"));
+              root.addView(webView);
+              webView.setBackgroundColor(Color.parseColor("#10132a"));
+              setContentView(root);
+              if (Build.VERSION.SDK_INT >= 35) {
+                // Android 15+ draws apps behind the system bars. Keep the page clear
+                // of the status bar, camera cutout, navigation bar and keyboard.
+                root.setOnApplyWindowInsetsListener((v, in) -> {
+                  Insets bars = in.getInsets(WindowInsets.Type.systemBars()
+                      | WindowInsets.Type.displayCutout());
+                  Insets ime = in.getInsets(WindowInsets.Type.ime());
+                  v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
+                  return WindowInsets.CONSUMED;
+                });
+              }
 
               WebSettings ws = webView.getSettings();
               ws.setJavaScriptEnabled(true);
@@ -277,6 +304,8 @@ jobs:
                     i.putExtra(Intent.EXTRA_MIME_TYPES, mimeList.toArray(new String[0]));
                   }
                   i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                  i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,
+                      params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                   try {
                     startActivityForResult(i, FILE_CHOOSER_REQUEST);
                   } catch (Exception e) {
@@ -297,18 +326,48 @@ jobs:
                 if (filePathCallback == null) return;
                 Uri[] results = null;
                 if (resultCode == Activity.RESULT_OK && data != null) {
-                  String dataStr = data.getDataString();
-                  if (dataStr != null) results = new Uri[]{Uri.parse(dataStr)};
+                  if (data.getClipData() != null && data.getClipData().getItemCount() > 0) {
+                    results = new Uri[data.getClipData().getItemCount()];
+                    for (int n = 0; n < results.length; n++) {
+                      results[n] = data.getClipData().getItemAt(n).getUri();
+                    }
+                  } else if (data.getData() != null) {
+                    results = new Uri[]{data.getData()};
+                  }
                 }
                 filePathCallback.onReceiveValue(results);
                 filePathCallback = null;
+              } else if (requestCode == SAVE_FILE_REQUEST) {
+                final byte[] bytes = pendingSave;
+                pendingSave = null;
+                if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) return;
+                final Uri uri = data.getData();
+                new Thread(() -> {
+                  String msg = "Saved";
+                  try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) {
+                    if (bytes == null) throw new java.io.IOException("nothing to save");
+                    out.write(bytes);
+                  } catch (Exception e) {
+                    msg = "Could not save the file. Please try again.";
+                  }
+                  final String m = msg;
+                  runOnUiThread(() -> webView.evaluateJavascript("toast('" + m + "')", null));
+                }).start();
               }
+            }
+          
+            @Override
+            protected void onPause() {
+              webView.evaluateJavascript("window.saveNow&&window.saveNow()", null);
+              super.onPause();
             }
 
             @Override
             public void onBackPressed() {
-              if (webView.canGoBack()) webView.goBack();
-              else super.onBackPressed();
+              // The page moves back one screen and answers 1, or 0 on the home screen.
+              webView.evaluateJavascript("(window.goBack&&window.goBack())?1:0", r -> {
+                if (!"1".equals(r)) finish();
+              });
             }
 
             public class StorageBridge {
@@ -335,6 +394,51 @@ jobs:
               public void setItem(String key, String value) { sb.set(key, value); }
               @JavascriptInterface
               public void removeItem(String key) { sb.remove(key); }
+              @JavascriptInterface
+              public void keepOn(boolean on) {
+                runOnUiThread(() -> {
+                  if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                });
+              }
+              @JavascriptInterface
+              public void saveFile(String base64, String name, String mime) {
+                final byte[] bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
+                runOnUiThread(() -> {
+                  pendingSave = bytes;
+                  Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                  i.addCategory(Intent.CATEGORY_OPENABLE);
+                  i.setType(mime);
+                  i.putExtra(Intent.EXTRA_TITLE, name);
+                  try { startActivityForResult(i, SAVE_FILE_REQUEST); }
+                  catch (Exception e) { pendingSave = null; }
+                });
+              }
+              @JavascriptInterface
+              public void shareText(String text) {
+                runOnUiThread(() -> {
+                  Intent i = new Intent(Intent.ACTION_SEND);
+                  i.setType("text/plain");
+                  i.putExtra(Intent.EXTRA_TEXT, text);
+                  startActivity(Intent.createChooser(i, "Share chart"));
+                });
+              }
+              @JavascriptInterface
+              public void setBars(String color, boolean light) {
+                runOnUiThread(() -> {
+                  root.setBackgroundColor(Color.parseColor(color));
+                  getWindow().setStatusBarColor(Color.parseColor(color));
+                  getWindow().setNavigationBarColor(Color.parseColor(color));
+                  if (Build.VERSION.SDK_INT >= 30) {
+                    int both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                    getWindow().getInsetsController().setSystemBarsAppearance(light ? both : 0, both);
+                  } else {
+                    root.setSystemUiVisibility(light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                        | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+                  }
+                });
+              }
             }
           }
           """)
